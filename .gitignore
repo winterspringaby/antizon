@@ -3,5 +3,5 @@ node_modules/
 data/bcorp.json
 data/stores.json
 data/products.json
-site/brands.json
+
 *.tmp

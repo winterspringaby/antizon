@@ -188,7 +188,7 @@
  },
  {
   "id": "beeswrap",
-  "name": "Bee’s Wrap",
+  "name": "Bee\u2019s Wrap",
   "dept": "home",
   "domain": "beeswrap.com",
   "cur": "USD",
@@ -249,7 +249,7 @@
  },
  {
   "id": "guayaki",
-  "name": "Guayakí",
+  "name": "Guayak\u00ed",
   "dept": "food",
   "domain": "guayaki.com",
   "cur": "USD",
@@ -339,5 +339,1306 @@
    ]
   ],
   "blurb": "Natural personal care and cleaning products, many of them EWG Verified."
+ },
+ {
+  "id": "pact",
+  "name": "Pact",
+  "dept": "clothes",
+  "domain": "wearpact.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton basics, underwear and loungewear"
+ },
+ {
+  "id": "outerknown",
+  "name": "Outerknown",
+  "dept": "clothes",
+  "domain": "www.outerknown.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Surf-inspired clothing made with recycled and organic materials"
+ },
+ {
+  "id": "mate",
+  "name": "MATE the Label",
+  "dept": "clothes",
+  "domain": "matethelabel.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton essentials made in Los Angeles"
+ },
+ {
+  "id": "christydawn",
+  "name": "Christy Dawn",
+  "dept": "clothes",
+  "domain": "christydawn.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Dresses made from deadstock and regenerative cotton"
+ },
+ {
+  "id": "knownsupply",
+  "name": "Known Supply",
+  "dept": "clothes",
+  "domain": "knownsupply.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Basics signed by the person who made them"
+ },
+ {
+  "id": "toad",
+  "name": "Toad&Co",
+  "dept": "clothes",
+  "domain": "www.toadandco.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Travel and outdoor clothing"
+ },
+ {
+  "id": "unitedbyblue",
+  "name": "United By Blue",
+  "dept": "outdoor",
+  "domain": "unitedbyblue.com",
+  "cur": "USD",
+  "values": [
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Outdoor goods; removes a pound of trash per item sold"
+ },
+ {
+  "id": "taylorstitch",
+  "name": "Taylor Stitch",
+  "dept": "clothes",
+  "domain": "www.taylorstitch.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Menswear built to last, with a used-gear program"
+ },
+ {
+  "id": "nisolo",
+  "name": "Nisolo",
+  "dept": "clothes",
+  "domain": "nisolo.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Leather shoes and accessories"
+ },
+ {
+  "id": "vivobarefoot",
+  "name": "Vivobarefoot",
+  "dept": "clothes",
+  "domain": "www.vivobarefoot.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Barefoot shoes with a resale program"
+ },
+ {
+  "id": "tradlands",
+  "name": "Tradlands",
+  "dept": "clothes",
+  "domain": "tradlands.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Women's shirts and sweaters"
+ },
+ {
+  "id": "encircled",
+  "name": "Encircled",
+  "dept": "clothes",
+  "domain": "encircled.co",
+  "cur": "CAD",
+  "values": [],
+  "certs": [],
+  "blurb": "Convertible clothing made in Canada"
+ },
+ {
+  "id": "faherty",
+  "name": "Faherty",
+  "dept": "clothes",
+  "domain": "fahertybrand.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Beach-inspired clothing"
+ },
+ {
+  "id": "marinelayer",
+  "name": "Marine Layer",
+  "dept": "clothes",
+  "domain": "www.marinelayer.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Soft basics with a shirt recycling program"
+ },
+ {
+  "id": "wildfang",
+  "name": "Wildfang",
+  "dept": "clothes",
+  "domain": "www.wildfang.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Tomboy clothing"
+ },
+ {
+  "id": "plantfaced",
+  "name": "Plant Faced",
+  "dept": "clothes",
+  "domain": "plantfaced.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Vegan streetwear"
+ },
+ {
+  "id": "parade",
+  "name": "Parade",
+  "dept": "clothes",
+  "domain": "yourparade.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Underwear made with recycled fabric"
+ },
+ {
+  "id": "knickey",
+  "name": "Knickey",
+  "dept": "clothes",
+  "domain": "knickey.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton underwear with a recycling program"
+ },
+ {
+  "id": "rothys",
+  "name": "Rothy's",
+  "dept": "clothes",
+  "domain": "rothys.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Washable shoes knit from recycled bottles"
+ },
+ {
+  "id": "thousandfell",
+  "name": "Thousand Fell",
+  "dept": "clothes",
+  "domain": "www.thousandfell.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Recyclable sneakers"
+ },
+ {
+  "id": "cariuma",
+  "name": "Cariuma",
+  "dept": "clothes",
+  "domain": "cariuma.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Sneakers made with organic cotton and natural rubber"
+ },
+ {
+  "id": "baggu",
+  "name": "Baggu",
+  "dept": "home",
+  "domain": "baggu.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Reusable bags"
+ },
+ {
+  "id": "rumpl",
+  "name": "Rumpl",
+  "dept": "outdoor",
+  "domain": "www.rumpl.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Blankets made from recycled materials"
+ },
+ {
+  "id": "parksproject",
+  "name": "Parks Project",
+  "dept": "outdoor",
+  "domain": "www.parksproject.us",
+  "cur": "USD",
+  "values": [
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Park-inspired apparel that funds park projects"
+ },
+ {
+  "id": "consciousstep",
+  "name": "Conscious Step",
+  "dept": "clothes",
+  "domain": "consciousstep.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton socks"
+ },
+ {
+  "id": "darntough",
+  "name": "Darn Tough",
+  "dept": "clothes",
+  "domain": "darntough.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Merino wool socks with a lifetime guarantee"
+ },
+ {
+  "id": "bollandbranch",
+  "name": "Boll & Branch",
+  "dept": "home",
+  "domain": "www.bollandbranch.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton bedding"
+ },
+ {
+  "id": "parachute",
+  "name": "Parachute",
+  "dept": "home",
+  "domain": "www.parachutehome.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Bedding and bath linens"
+ },
+ {
+  "id": "brooklinen",
+  "name": "Brooklinen",
+  "dept": "home",
+  "domain": "www.brooklinen.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Sheets, towels and home goods"
+ },
+ {
+  "id": "buffy",
+  "name": "Buffy",
+  "dept": "home",
+  "domain": "buffy.co",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Comforters and pillows made from plants"
+ },
+ {
+  "id": "naturepedic",
+  "name": "Naturepedic",
+  "dept": "home",
+  "domain": "www.naturepedic.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic mattresses"
+ },
+ {
+  "id": "madetrade",
+  "name": "Made Trade",
+  "dept": "home",
+  "domain": "www.madetrade.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Shop of fair trade and sustainable goods"
+ },
+ {
+  "id": "earthhero",
+  "name": "EarthHero",
+  "dept": "home",
+  "domain": "earthhero.com",
+  "cur": "USD",
+  "values": [
+   "lw"
+  ],
+  "certs": [],
+  "blurb": "Shop of low-waste everyday goods"
+ },
+ {
+  "id": "packagefree",
+  "name": "Package Free",
+  "dept": "home",
+  "domain": "packagefreeshop.com",
+  "cur": "USD",
+  "values": [
+   "pf",
+   "lw"
+  ],
+  "certs": [],
+  "blurb": "Zero-waste home and body products"
+ },
+ {
+  "id": "publicgoods",
+  "name": "Public Goods",
+  "dept": "home",
+  "domain": "www.publicgoods.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Household and personal care staples"
+ },
+ {
+  "id": "dropps",
+  "name": "Dropps",
+  "dept": "home",
+  "domain": "www.dropps.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Laundry and dish pods in plastic-free packaging"
+ },
+ {
+  "id": "meliora",
+  "name": "Meliora",
+  "dept": "home",
+  "domain": "meliorameansbetter.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Plastic-free cleaning products"
+ },
+ {
+  "id": "etee",
+  "name": "etee",
+  "dept": "home",
+  "domain": "shopetee.com",
+  "cur": "CAD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Plastic-free food wraps and home goods"
+ },
+ {
+  "id": "stasher",
+  "name": "Stasher",
+  "dept": "home",
+  "domain": "www.stasherbag.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Reusable silicone storage bags"
+ },
+ {
+  "id": "bambu",
+  "name": "Bambu",
+  "dept": "home",
+  "domain": "bambuhome.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Bamboo kitchenware"
+ },
+ {
+  "id": "earthbreeze",
+  "name": "Earth Breeze",
+  "dept": "home",
+  "domain": "www.earthbreeze.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Laundry detergent sheets"
+ },
+ {
+  "id": "truearth",
+  "name": "Tru Earth",
+  "dept": "home",
+  "domain": "tru.earth",
+  "cur": "CAD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Laundry strips and cleaning products"
+ },
+ {
+  "id": "reelpaper",
+  "name": "Reel Paper",
+  "dept": "home",
+  "domain": "reelpaper.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Bamboo toilet paper and paper towels"
+ },
+ {
+  "id": "cloudpaper",
+  "name": "Cloud Paper",
+  "dept": "home",
+  "domain": "cloudpaper.co",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Bamboo paper products"
+ },
+ {
+  "id": "caraway",
+  "name": "Caraway",
+  "dept": "home",
+  "domain": "www.carawayhome.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Non-toxic ceramic cookware"
+ },
+ {
+  "id": "tenthousandvillages",
+  "name": "Ten Thousand Villages",
+  "dept": "makers",
+  "domain": "www.tenthousandvillages.com",
+  "cur": "USD",
+  "values": [
+   "ft",
+   "sm"
+  ],
+  "certs": [],
+  "blurb": "Fair trade gifts and home decor"
+ },
+ {
+  "id": "globalgoods",
+  "name": "Global Goods Partners",
+  "dept": "makers",
+  "domain": "globalgoodspartners.org",
+  "cur": "USD",
+  "values": [
+   "ft",
+   "sm"
+  ],
+  "certs": [],
+  "blurb": "Fair trade gifts made by artisan groups"
+ },
+ {
+  "id": "grovemade",
+  "name": "Grovemade",
+  "dept": "electronics",
+  "domain": "grovemade.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Wood and steel desk accessories"
+ },
+ {
+  "id": "nimble",
+  "name": "Nimble",
+  "dept": "electronics",
+  "domain": "gonimble.com",
+  "cur": "CAD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Phone chargers made from recycled materials"
+ },
+ {
+  "id": "marley",
+  "name": "House of Marley",
+  "dept": "electronics",
+  "domain": "www.thehouseofmarley.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Headphones and speakers from bamboo and recycled materials"
+ },
+ {
+  "id": "rocketbook",
+  "name": "Rocketbook",
+  "dept": "books",
+  "domain": "getrocketbook.com",
+  "cur": "USD",
+  "values": [
+   "lw"
+  ],
+  "certs": [],
+  "blurb": "Reusable notebooks"
+ },
+ {
+  "id": "kinship",
+  "name": "Kinship",
+  "dept": "beauty",
+  "domain": "lovekinship.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Clean skincare"
+ },
+ {
+  "id": "native",
+  "name": "Native",
+  "dept": "beauty",
+  "domain": "nativecos.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Deodorant, body wash and toothpaste"
+ },
+ {
+  "id": "eachandevery",
+  "name": "Each & Every",
+  "dept": "beauty",
+  "domain": "www.eachandevery.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Natural deodorant"
+ },
+ {
+  "id": "meowmeowtweet",
+  "name": "Meow Meow Tweet",
+  "dept": "beauty",
+  "domain": "meowmeowtweet.com",
+  "cur": "USD",
+  "values": [
+   "cf",
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Vegan skincare and deodorant"
+ },
+ {
+  "id": "byhumankind",
+  "name": "By Humankind",
+  "dept": "beauty",
+  "domain": "byhumankind.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Refillable personal care"
+ },
+ {
+  "id": "earthmama",
+  "name": "Earth Mama",
+  "dept": "beauty",
+  "domain": "earthmamaorganics.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic body care for mothers and babies"
+ },
+ {
+  "id": "badger",
+  "name": "Badger",
+  "dept": "beauty",
+  "domain": "www.badgerbalm.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic balms and sunscreen"
+ },
+ {
+  "id": "drbronner",
+  "name": "Dr. Bronner's",
+  "dept": "beauty",
+  "domain": "www.drbronner.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic fair trade soaps"
+ },
+ {
+  "id": "alaffia",
+  "name": "Alaffia",
+  "dept": "beauty",
+  "domain": "www.alaffia.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Fair trade shea body care"
+ },
+ {
+  "id": "ilia",
+  "name": "ILIA",
+  "dept": "beauty",
+  "domain": "iliabeauty.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Clean makeup"
+ },
+ {
+  "id": "kosas",
+  "name": "Kosas",
+  "dept": "beauty",
+  "domain": "kosas.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Clean makeup"
+ },
+ {
+  "id": "ursamajor",
+  "name": "Ursa Major",
+  "dept": "beauty",
+  "domain": "www.ursamajorvt.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Natural skincare"
+ },
+ {
+  "id": "herbivore",
+  "name": "Herbivore",
+  "dept": "beauty",
+  "domain": "www.herbivorebotanicals.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Plant-based skincare"
+ },
+ {
+  "id": "osea",
+  "name": "OSEA",
+  "dept": "beauty",
+  "domain": "oseamalibu.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Seaweed-based skincare"
+ },
+ {
+  "id": "cocokind",
+  "name": "cocokind",
+  "dept": "beauty",
+  "domain": "www.cocokind.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Affordable clean skincare"
+ },
+ {
+  "id": "elate",
+  "name": "Elate",
+  "dept": "beauty",
+  "domain": "elatebeauty.com",
+  "cur": "CAD",
+  "values": [
+   "cf",
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Refillable vegan makeup"
+ },
+ {
+  "id": "axiology",
+  "name": "Axiology",
+  "dept": "beauty",
+  "domain": "axiologybeauty.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Vegan lipsticks"
+ },
+ {
+  "id": "fatandthemoon",
+  "name": "Fat and the Moon",
+  "dept": "beauty",
+  "domain": "fatandthemoon.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Herbal body care"
+ },
+ {
+  "id": "leaf",
+  "name": "Leaf Shave",
+  "dept": "beauty",
+  "domain": "www.leafshave.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Metal razors"
+ },
+ {
+  "id": "ouithepeople",
+  "name": "OUI the People",
+  "dept": "beauty",
+  "domain": "ouithepeople.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Shaving and body care"
+ },
+ {
+  "id": "bite",
+  "name": "Bite",
+  "dept": "beauty",
+  "domain": "bitetoothpastebits.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Toothpaste tablets"
+ },
+ {
+  "id": "davids",
+  "name": "Davids",
+  "dept": "beauty",
+  "domain": "davids-usa.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Natural toothpaste in metal tubes"
+ },
+ {
+  "id": "saalt",
+  "name": "Saalt",
+  "dept": "beauty",
+  "domain": "www.saalt.com",
+  "cur": "USD",
+  "values": [
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Menstrual cups and period underwear"
+ },
+ {
+  "id": "august",
+  "name": "August",
+  "dept": "beauty",
+  "domain": "itsaugust.co",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Organic cotton period products"
+ },
+ {
+  "id": "knix",
+  "name": "Knix",
+  "dept": "clothes",
+  "domain": "knix.com",
+  "cur": "CAD",
+  "values": [],
+  "certs": [],
+  "blurb": "Period underwear and bras"
+ },
+ {
+  "id": "theo",
+  "name": "Theo Chocolate",
+  "dept": "food",
+  "domain": "theochocolate.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic fair trade chocolate"
+ },
+ {
+  "id": "taza",
+  "name": "Taza Chocolate",
+  "dept": "food",
+  "domain": "www.tazachocolate.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Stone-ground chocolate with direct trade cacao"
+ },
+ {
+  "id": "kulikuli",
+  "name": "Kuli Kuli",
+  "dept": "food",
+  "domain": "www.kulikulifoods.com",
+  "cur": "USD",
+  "values": [
+   "sw"
+  ],
+  "certs": [],
+  "blurb": "Moringa superfood products"
+ },
+ {
+  "id": "counterculture",
+  "name": "Counter Culture Coffee",
+  "dept": "food",
+  "domain": "counterculturecoffee.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Specialty coffee roaster"
+ },
+ {
+  "id": "groundsandhounds",
+  "name": "Grounds & Hounds",
+  "dept": "food",
+  "domain": "groundsandhounds.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Organic coffee that supports dog rescue"
+ },
+ {
+  "id": "larrys",
+  "name": "Larry's Coffee",
+  "dept": "food",
+  "domain": "larryscoffee.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic fair trade coffee"
+ },
+ {
+  "id": "peacecoffee",
+  "name": "Peace Coffee",
+  "dept": "food",
+  "domain": "www.peacecoffee.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic fair trade coffee"
+ },
+ {
+  "id": "deansbeans",
+  "name": "Dean's Beans",
+  "dept": "food",
+  "domain": "deansbeans.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic fair trade coffee"
+ },
+ {
+  "id": "tradmed",
+  "name": "Traditional Medicinals",
+  "dept": "food",
+  "domain": "www.traditionalmedicinals.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Herbal teas"
+ },
+ {
+  "id": "rishi",
+  "name": "Rishi Tea",
+  "dept": "food",
+  "domain": "www.rishi-tea.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic teas and botanicals"
+ },
+ {
+  "id": "divine",
+  "name": "Divine Chocolate",
+  "dept": "food",
+  "domain": "www.divinechocolate.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Farmer-owned fair trade chocolate"
+ },
+ {
+  "id": "hu",
+  "name": "Hu Kitchen",
+  "dept": "food",
+  "domain": "hukitchen.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Simple-ingredient chocolate and snacks"
+ },
+ {
+  "id": "navitas",
+  "name": "Navitas Organics",
+  "dept": "food",
+  "domain": "navitasorganics.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic superfoods"
+ },
+ {
+  "id": "purelyelizabeth",
+  "name": "Purely Elizabeth",
+  "dept": "food",
+  "domain": "purelyelizabeth.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Granola and oatmeal"
+ },
+ {
+  "id": "bobsredmill",
+  "name": "Bob's Red Mill",
+  "dept": "food",
+  "domain": "www.bobsredmill.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Whole grains and flours, employee-owned"
+ },
+ {
+  "id": "finnandemma",
+  "name": "Finn + Emma",
+  "dept": "kids",
+  "domain": "www.finnandemma.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic baby clothes and toys"
+ },
+ {
+  "id": "lovevery",
+  "name": "Lovevery",
+  "dept": "kids",
+  "domain": "lovevery.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Play kits for babies and kids"
+ },
+ {
+  "id": "plantoys",
+  "name": "PlanToys",
+  "dept": "kids",
+  "domain": "www.plantoys.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Toys made from rubberwood"
+ },
+ {
+  "id": "tegu",
+  "name": "Tegu",
+  "dept": "kids",
+  "domain": "www.tegu.com",
+  "cur": "USD",
+  "values": [
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Magnetic wooden blocks"
+ },
+ {
+  "id": "greentoys",
+  "name": "Green Toys",
+  "dept": "kids",
+  "domain": "www.greentoys.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Toys made from recycled milk jugs"
+ },
+ {
+  "id": "primary",
+  "name": "Primary",
+  "dept": "kids",
+  "domain": "www.primary.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Kids' basics"
+ },
+ {
+  "id": "mightly",
+  "name": "Mightly",
+  "dept": "kids",
+  "domain": "mightly.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Organic cotton kids' clothing"
+ },
+ {
+  "id": "coloredorganics",
+  "name": "Colored Organics",
+  "dept": "kids",
+  "domain": "coloredorganics.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic baby clothing"
+ },
+ {
+  "id": "katequinn",
+  "name": "Kate Quinn",
+  "dept": "kids",
+  "domain": "katequinnorganics.com",
+  "cur": "USD",
+  "values": [
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Organic baby clothing"
+ },
+ {
+  "id": "westpaw",
+  "name": "West Paw",
+  "dept": "pets",
+  "domain": "www.westpaw.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Dog toys and beds made in Montana"
+ },
+ {
+  "id": "earthrated",
+  "name": "Earth Rated",
+  "dept": "pets",
+  "domain": "www.earthrated.com",
+  "cur": "CAD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Compostable poop bags"
+ },
+ {
+  "id": "wildone",
+  "name": "Wild One",
+  "dept": "pets",
+  "domain": "wildone.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Dog leashes, harnesses and toys"
+ },
+ {
+  "id": "openfarm",
+  "name": "Open Farm",
+  "dept": "pets",
+  "domain": "openfarmpet.com",
+  "cur": "CAD",
+  "values": [],
+  "certs": [],
+  "blurb": "Ethically sourced pet food"
+ },
+ {
+  "id": "honestkitchen",
+  "name": "The Honest Kitchen",
+  "dept": "pets",
+  "domain": "www.thehonestkitchen.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Human-grade pet food"
+ },
+ {
+  "id": "ruffwear",
+  "name": "Ruffwear",
+  "dept": "pets",
+  "domain": "ruffwear.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Dog gear for the outdoors"
+ },
+ {
+  "id": "nemo",
+  "name": "NEMO Equipment",
+  "dept": "outdoor",
+  "domain": "www.nemoequipment.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Tents and sleeping bags"
+ },
+ {
+  "id": "bigagnes",
+  "name": "Big Agnes",
+  "dept": "outdoor",
+  "domain": "www.bigagnes.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Tents, sleeping bags and pads"
+ },
+ {
+  "id": "kammok",
+  "name": "Kammok",
+  "dept": "outdoor",
+  "domain": "kammok.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Hammocks and camp gear"
+ },
+ {
+  "id": "topo",
+  "name": "Topo Designs",
+  "dept": "outdoor",
+  "domain": "topodesigns.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Bags and outdoor clothing"
+ },
+ {
+  "id": "ombraz",
+  "name": "Ombraz",
+  "dept": "outdoor",
+  "domain": "ombraz.com",
+  "cur": "USD",
+  "values": [
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Armless sunglasses that plant trees"
+ },
+ {
+  "id": "sunski",
+  "name": "Sunski",
+  "dept": "outdoor",
+  "domain": "sunski.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Sunglasses from recycled plastic"
+ },
+ {
+  "id": "indosole",
+  "name": "Indosole",
+  "dept": "clothes",
+  "domain": "indosole.com",
+  "cur": "USD",
+  "values": [
+   "pf"
+  ],
+  "certs": [],
+  "blurb": "Sandals made from recycled tires"
+ },
+ {
+  "id": "vuori",
+  "name": "Vuori",
+  "dept": "clothes",
+  "domain": "vuoriclothing.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [],
+  "blurb": "Performance and athletic wear"
  }
 ]

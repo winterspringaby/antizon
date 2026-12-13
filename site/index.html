@@ -623,6 +623,53 @@ function renderChips(){
  $('#fchips').innerHTML=d.map(id=>'<button class="chip" data-dept="'+id+'" aria-pressed="'+(state.dept===id)+'">'+(id?esc(DN[id].n):'All')+'</button>').join('')+
   '<button class="chip" data-cert="1" aria-pressed="'+state.cert+'">✓ Certified brands</button>'+['ft','sh','sm','pf','org','cf','bo','sw'].map(v=>'<button class="chip" data-val="'+v+'" aria-pressed="'+state.vals.has(v)+'">'+V[v]+'</button>').join('');
 }
+
+// ---- demo mode: the whole catalog ships as /catalog.json and is searched in the browser ----
+const CAT={db:null,p:null};
+function catLoad(){
+ if(!CAT.p)CAT.p=get('/catalog.json',20000).then(raw=>{
+  const brands=raw.brands.map((b,i)=>({...b,i,certified:(b.certs||[]).length>0,nt:toks(b.n)}));
+  const items=raw.items,index=new Map(),byBrand=new Map();
+  const add=(t,id,w)=>{let m=index.get(t);if(!m)index.set(t,m=new Map());m.set(id,Math.max(m.get(id)||0,w))};
+  items.forEach((it,id)=>{for(const t of toks(it[1]))add(t,id,3);for(const t of toks(it[5]))add(t,id,2);for(const t of toks(String(it[6]).replace(/,/g,' ')))add(t,id,1);for(const t of brands[it[0]].nt)add(t,id,1);
+   const b=brands[it[0]].id;if(!byBrand.has(b))byBrand.set(b,[]);byBrand.get(b).push(id)});
+  CAT.db={cdn:raw.cdn||'https://cdn.shopify.com/',brands,items,index,byBrand};return CAT.db});
+ return CAT.p;
+}
+function catOut(d,id){const it=d.items[id],b=d.brands[it[0]];const img=it[4]?(/^https:/.test(it[4])?it[4]:d.cdn+it[4]):'';return {k:b.id+'|'+it[2],s:b.id,h:it[2],t:it[1],price:it[3],img:img?img+(img.includes('?')?'&':'?')+'width=480':''}}
+function catOk(b,f){if(f.dept&&b.dept!==f.dept)return false;if(f.cert&&!b.certified)return false;if(f.vals.length&&!f.vals.every(v=>(b.v||[]).includes(v)))return false;return true}
+function catRoute(d,route,p){
+ const f={dept:p.get('dept')||'',cert:p.get('cert')==='1',vals:(p.get('vals')||'').split(',').filter(Boolean)};
+ if(route==='search'){
+  const qt=[...new Set(toks(p.get('q')||''))];if(!qt.length)return {items:[]};
+  const sc=new Map(),hi=new Map();
+  for(const t of qt){const post=d.index.get(t);if(!post)continue;for(const [id,w] of post){sc.set(id,(sc.get(id)||0)+w);hi.set(id,(hi.get(id)||0)+1)}}
+  const need=Math.max(1,Math.ceil(qt.length*.6));
+  const ids=[...sc.keys()].filter(id=>hi.get(id)>=need&&catOk(d.brands[d.items[id][0]],f)).sort((a,b)=>(hi.get(b)-hi.get(a))||(sc.get(b)-sc.get(a)));
+  const res=[],per=new Map(),rest=[],lim=48;
+  for(const id of ids){const b=d.items[id][0],n=per.get(b)||0;if(n<3){res.push(id);per.set(b,n+1)}else rest.push(id);if(res.length>=lim)break}
+  for(const id of rest){if(res.length>=lim)break;res.push(id)}
+  return {items:res.map(id=>catOut(d,id))};
+ }
+ if(route==='brand'){
+  let ids=d.byBrand.get(p.get('id')||'')||[];const qt=toks(p.get('q')||'');
+  if(qt.length)ids=ids.filter(i=>{const tt=new Set([...toks(d.items[i][1]),...toks(d.items[i][5]),...toks(String(d.items[i][6]).replace(/,/g,' '))]);return qt.every(t=>tt.has(t))});
+  return {items:ids.slice(0,120).map(id=>catOut(d,id))};
+ }
+ if(route==='picks'){
+  const n=Math.min(40,+p.get('n')||16),day=Math.floor(Date.now()/864e5);
+  const bs=d.brands.filter(b=>catOk(b,f)&&d.byBrand.get(b.id));
+  bs.sort((a,b)=>(((a.i*7919+day)%97)-((b.i*7919+day)%97)));
+  return {items:bs.slice(0,n).map(b=>{const ids=d.byBrand.get(b.id);return catOut(d,ids[(day+b.i)%ids.length])})};
+ }
+ throw new Error('local route '+route);
+}
+async function apiGet(url,ms){
+ const u=new URL(url,location.href),route=u.pathname.replace(/^\/api\//,'');
+ if(CAT.db||CAT.p){let d=null;try{d=await catLoad()}catch(e){}
+  if(d){if(route==='product')throw new Error('use store');return catRoute(d,route,u.searchParams)}}
+ return get(url,ms);
+}
 const API={ok:null};const SEEDLIVE=Object.keys(LIVE);
 function apiParams(){const p=new URLSearchParams();if(state.dept)p.set('dept',state.dept);if(state.cert)p.set('cert','1');if(state.vals.size)p.set('vals',[...state.vals].join(','));return p}
 async function renderLive(){
@@ -631,7 +678,7 @@ async function renderLive(){
   if(q===null){el.innerHTML=state.book?'<p class="note">Books don’t have a live store yet. Try these:</p>':'';return}
   el.innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(4)+'</div>';
   const p=apiParams();let r=null;
-  try{if(q){p.set('q',q);r=await get('/api/search?'+p,9000)}else{p.set('n','36');r=await get('/api/picks?'+p,9000)}API.ok=true}catch(e){}
+  try{if(q){p.set('q',q);r=await apiGet('/api/search?'+p,9000)}else{p.set('n','36');r=await apiGet('/api/picks?'+p,9000)}API.ok=true}catch(e){}
   if(my!==seq)return;
   if(r&&Array.isArray(r.items)){
    const items=r.items.filter(x=>LIVE[x.s]);for(const x of items)state.map[x.k]=x;
@@ -703,7 +750,7 @@ function doSearch(raw){
 // ---- brand storefronts ----
 let bseq=0,pseq=0;
 function brandProducts(id){
- if(API.ok!==false){const key='abp|'+id;if(!cache.has(key)){const pr=get('/api/brand?id='+encodeURIComponent(id),9000).then(r=>{API.ok=true;if(!r.items||!r.items.length)throw new Error('empty');return r.items}).catch(()=>brandProductsStore(id));cache.set(key,pr)}return cache.get(key)}
+ if(API.ok!==false){const key='abp|'+id;if(!cache.has(key)){const pr=apiGet('/api/brand?id='+encodeURIComponent(id),9000).then(r=>{API.ok=true;if(!r.items||!r.items.length)throw new Error('empty');return r.items}).catch(()=>brandProductsStore(id));cache.set(key,pr)}return cache.get(key)}
  return brandProductsStore(id);
 }
 function brandProductsStore(id){
@@ -736,7 +783,7 @@ async function brandSearch(id,q){
  const my=++bseq;const st=ST[id];
  if(!q){brandView(id);return}
  $('#bh2').textContent='“'+q+'” at '+st.n;$('#bgrid').innerHTML='<div class="sk"></div>'.repeat(4);
- let ps=null;try{ps=API.ok!==false?(await get('/api/brand?id='+encodeURIComponent(id)+'&q='+encodeURIComponent(q),9000)).items:await suggest(id,q)}catch(e){try{ps=await suggest(id,q)}catch(e2){}}
+ let ps=null;try{ps=API.ok!==false?(await apiGet('/api/brand?id='+encodeURIComponent(id)+'&q='+encodeURIComponent(q),9000)).items:await suggest(id,q)}catch(e){try{ps=await suggest(id,q)}catch(e2){}}
  if(my!==bseq)return;
  $('#bgrid').innerHTML=ps?gridHtml(ps):'<p class="note">Couldn’t reach '+esc(st.n)+' just now.</p>';
 }
@@ -802,7 +849,7 @@ function addLine(p,v,n){
 }
 const pcache=new Map();
 function productJs(p){
- if(!pcache.has(p.k)){const pr=get('/api/product?b='+encodeURIComponent(p.s)+'&h='+encodeURIComponent(p.h),9000).catch(()=>get('/s/'+p.s+'/products/'+encodeURIComponent(p.h)+'.js',8000));pr.catch(()=>pcache.delete(p.k));pcache.set(p.k,pr)}
+ if(!pcache.has(p.k)){const pr=apiGet('/api/product?b='+encodeURIComponent(p.s)+'&h='+encodeURIComponent(p.h),9000).catch(()=>get('/s/'+p.s+'/products/'+encodeURIComponent(p.h)+'.js',8000));pr.catch(()=>pcache.delete(p.k));pcache.set(p.k,pr)}
  return pcache.get(p.k);
 }
 async function add(k,btn){
@@ -851,7 +898,7 @@ function openStore(id){
 function renderHome(){
  $('#try').innerHTML='Try: '+[['a link from Amazon','https://www.amazon.com/Organic-Cotton-Crew-Neck-T-Shirt/dp/B0EXAMPLE1'],['leggings','leggings'],['hand soap','hand soap'],['pillow','pillow'],['deodorant','deodorant']].map(([l,v])=>'<button data-try="'+esc(v)+'">'+esc(l)+'</button>').join('');
  $('#picks').innerHTML='<div class="sk"></div>'.repeat(5);
- get('/api/picks?n=16',9000).then(r=>{API.ok=true;const ps=(r.items||[]).filter(x=>LIVE[x.s]);for(const p of ps)state.map[p.k]=p;$('#picks').innerHTML=ps.length?ps.map(card).join(''):'<p class="note">Couldn’t reach the stores just now.</p>'}).catch(()=>{API.ok=false;homeStorePicks()});
+ apiGet('/api/picks?n=16',9000).then(r=>{API.ok=true;const ps=(r.items||[]).filter(x=>LIVE[x.s]);for(const p of ps)state.map[p.k]=p;$('#picks').innerHTML=ps.length?ps.map(card).join(''):'<p class="note">Couldn’t reach the stores just now.</p>'}).catch(()=>{API.ok=false;homeStorePicks()});
  renderStoreList();
 }
 function storeBtn(s){return (LIVE[s.id]?'<a class="sbtn" style="text-decoration:none;color:inherit" href="#/b/'+s.id+'">':'<button class="sbtn" data-store="'+s.id+'">')+'<span class="mono">'+esc(initials(s.n))+'</span><span><b>'+esc(s.n)+(LIVE[s.id]?'<span class="live-dot">Live</span>':'')+'</b><small>'+esc((DN[s.d]||DN.makers).n)+(CERTIFIED[s.id]?' · '+CERTIFIED[s.id].map(([k])=>'✓ '+CERTS[k].n).join(', '):(s.v.length?' · '+s.v.slice(0,2).map(v=>V[v]).join(', '):''))+'</small></span>'+(LIVE[s.id]?'</a>':'</button>')}
@@ -916,7 +963,7 @@ function addBrands(list){
  }
 }
 saveCart();
-get('/brands.json',8000).then(r=>{if(r&&Array.isArray(r.brands))addBrands(r.brands)}).catch(()=>{}).finally(()=>{renderHome();route()});
+catLoad().then(d=>{addBrands(d.brands)}).catch(()=>{CAT.p=null;return get('/brands.json',8000).then(r=>{if(r&&Array.isArray(r.brands))addBrands(r.brands)}).catch(()=>{})}).finally(()=>{renderHome();route()});
 $('#sfind').addEventListener('input',()=>{storeLimit=48;renderStoreList()});
 document.addEventListener('click',e=>{if(e.target.id==='smore'){storeLimit+=96;renderStoreList()}});
 }

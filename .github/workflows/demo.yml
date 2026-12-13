@@ -1,0 +1,35 @@
+name: Build demo catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PER_BRAND: "80"
+      PRODUCT_PAGES: "1"
+      STORE_MINUTES: "15"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test test/*.test.mjs
+      - name: Check which brands have a public store feed
+        run: node scripts/stores.mjs
+      - name: Build the catalog
+        run: node scripts/products.mjs
+      - name: Commit the catalog into the site
+        run: |
+          ls -la site/catalog.json site/brands.json site/_redirects
+          git config user.name "Antizon Bot"
+          git config user.email "antizon-bot@users.noreply.github.com"
+          git add site/catalog.json site/brands.json site/_redirects data/stores.json -f
+          git commit -m "Demo catalog $(date -u +%F)" || echo "no changes"
+          git push
