@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 export const config = { path: '/api/*' };
 
 const STOP = new Set('the a an and or for with of to in on by from at new best pack set count oz fl inch size small medium large xl men mens women womens kid kids amazon basics basic brand premium pro max mini plus lb lbs ml cm mm x color colors free hand hands wireless bluetooth compatible value durable portable quality edition version model original idea ideas use'.split(' '));
-const SYN = { tee: 'shirt', tshirt: 'shirt', tees: 'shirt', sneaker: 'shoe', trainer: 'shoe', earbud: 'headphone', macbook: 'laptop', notebook: 'laptop', ipad: 'tablet', novel: 'book', paperback: 'book', hardcover: 'book', moisturiser: 'moisturizer', couch: 'sofa', duvet: 'bedding', comforter: 'bedding', purse: 'handbag', tote: 'bag', backpack: 'bag', jean: 'pant', trouser: 'pant', sweatpant: 'pant', jogger: 'pant', legging: 'legging', hoody: 'hoodie', sunblock: 'sunscreen', espresso: 'coffee' };
+const SYN = { onesie: 'bodysuit', onesy: 'bodysuit', romper: 'bodysuit', tee: 'shirt', tshirt: 'shirt', tees: 'shirt', sneaker: 'shoe', trainer: 'shoe', earbud: 'headphone', macbook: 'laptop', notebook: 'laptop', ipad: 'tablet', novel: 'book', paperback: 'book', hardcover: 'book', moisturiser: 'moisturizer', couch: 'sofa', duvet: 'bedding', comforter: 'bedding', purse: 'handbag', tote: 'bag', backpack: 'bag', jean: 'pant', trouser: 'pant', sweatpant: 'pant', jogger: 'pant', legging: 'legging', hoody: 'hoodie', sunblock: 'sunscreen', espresso: 'coffee' };
 export function norm(w) {
   w = w.toLowerCase();
   if (SYN[w]) return SYN[w];
@@ -41,7 +41,9 @@ export function load(file) {
   const index = new Map();
   const add = (tok, id, w) => { let m = index.get(tok); if (!m) index.set(tok, m = new Map()); m.set(id, Math.max(m.get(id) || 0, w)); };
   items.forEach((it, id) => {
-    for (const t of toks(it[1])) add(t, id, 3);
+    const parts = String(it[1]).split(/\s(?:in|with|for|-|–|—|\||\/)\s/i); const head = toks(parts[0]);
+    head.forEach((t, i) => add(t, id, i === head.length - 1 ? 5 : 3));
+    for (const t of toks(parts.slice(1).join(' '))) add(t, id, 1);
     for (const t of toks(it[5])) add(t, id, 2);
     for (const t of toks(String(it[6]).replace(/,/g, ' '))) add(t, id, 1);
     for (const t of brands[it[0]].nt) add(t, id, 1);

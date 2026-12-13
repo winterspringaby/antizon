@@ -409,7 +409,7 @@ const ICON={
 };
 
 const STOP=new Set('the a an and or for with of to in on by from at new best pack set count oz fl inch inches size small medium large xl men mens women womens woman kid kids amazon basics basic brand premium pro max mini plus lb lbs ml cm mm x black white blue grey gray red green pink beige navy color colors free hand hands wireless bluetooth noise cancelling canceling compatible value durable portable quality heavy duty edition version model original idea ideas use home'.split(' '));
-const SYN={tee:'shirt',tshirt:'shirt',sneaker:'shoe',earbud:'headphone',airpod:'headphone',iphone:'phone',smartphone:'phone',android:'phone',macbook:'laptop',notebook:'laptop',chromebook:'laptop',ipad:'tablet',kindle:'book',novel:'book',paperback:'book',hardcover:'book',lotion:'lotion',moisturiser:'moisturizer',couch:'furniture',sofa:'furniture',chair:'furniture',table:'furniture',duvet:'bedding',comforter:'bedding',purse:'handbag',tote:'bag',backpack:'bag',jean:'pant',trouser:'pant',sweatpant:'pant',jogger:'pant',detergent:'laundry',vitamin:'vitamin',snack:'snack',espresso:'coffee',candy:'chocolate',diaper:'baby',wipe:'baby',kitchenware:'kitchen',pan:'cookware',pot:'cookware',skillet:'cookware',knife:'utensil',bra:'bra',hoody:'hoodie',sweatshirt:'sweatshirt',television:'tv',speaker:'speaker',cleanser:'cleanser',facewash:'cleanser',conditioner:'conditioner',deodorant:'deodorant',sunblock:'sunscreen',towel:'towel',lightbulb:'light',bulb:'light',lamp:'lamp'};
+const SYN={onesie:'bodysuit',onesy:'bodysuit',romper:'bodysuit',tee:'shirt',tshirt:'shirt',sneaker:'shoe',earbud:'headphone',airpod:'headphone',iphone:'phone',smartphone:'phone',android:'phone',macbook:'laptop',notebook:'laptop',chromebook:'laptop',ipad:'tablet',kindle:'book',novel:'book',paperback:'book',hardcover:'book',lotion:'lotion',moisturiser:'moisturizer',couch:'furniture',sofa:'furniture',chair:'furniture',table:'furniture',duvet:'bedding',comforter:'bedding',purse:'handbag',tote:'bag',backpack:'bag',jean:'pant',trouser:'pant',sweatpant:'pant',jogger:'pant',detergent:'laundry',vitamin:'vitamin',snack:'snack',espresso:'coffee',candy:'chocolate',diaper:'baby',wipe:'baby',kitchenware:'kitchen',pan:'cookware',pot:'cookware',skillet:'cookware',knife:'utensil',bra:'bra',hoody:'hoodie',sweatshirt:'sweatshirt',television:'tv',speaker:'speaker',cleanser:'cleanser',facewash:'cleanser',conditioner:'conditioner',deodorant:'deodorant',sunblock:'sunscreen',towel:'towel',lightbulb:'light',bulb:'light',lamp:'lamp'};
 function norm(w){
  w=w.toLowerCase();
  if(SYN[w])return SYN[w];
@@ -631,11 +631,12 @@ function catLoad(){
   const brands=raw.brands.map((b,i)=>({...b,i,certified:(b.certs||[]).length>0,nt:toks(b.n)}));
   const items=raw.items,index=new Map(),byBrand=new Map();
   const add=(t,id,w)=>{let m=index.get(t);if(!m)index.set(t,m=new Map());m.set(id,Math.max(m.get(id)||0,w))};
-  items.forEach((it,id)=>{for(const t of toks(it[1]))add(t,id,3);for(const t of toks(it[5]))add(t,id,2);for(const t of toks(String(it[6]).replace(/,/g,' ')))add(t,id,1);for(const t of brands[it[0]].nt)add(t,id,1);
+  items.forEach((it,id)=>{titleW(it[1],(t,w)=>add(t,id,w));for(const t of toks(it[5]))add(t,id,2);for(const t of toks(String(it[6]).replace(/,/g,' ')))add(t,id,1);for(const t of brands[it[0]].nt)add(t,id,1);
    const b=brands[it[0]].id;if(!byBrand.has(b))byBrand.set(b,[]);byBrand.get(b).push(id)});
   CAT.db={cdn:raw.cdn||'https://cdn.shopify.com/',brands,items,index,byBrand};return CAT.db});
  return CAT.p;
 }
+function titleW(title,cb){const parts=String(title).split(/\s(?:in|with|for|-|–|—|\||\/)\s/i);const head=toks(parts[0]);head.forEach((t,i)=>cb(t,i===head.length-1?5:3));for(const t of toks(parts.slice(1).join(' ')))cb(t,1)}
 function catOut(d,id){const it=d.items[id],b=d.brands[it[0]];const img=it[4]?(/^https:/.test(it[4])?it[4]:d.cdn+it[4]):'';return {k:b.id+'|'+it[2],s:b.id,h:it[2],t:it[1],price:it[3],img:img?img+(img.includes('?')?'&':'?')+'width=480':''}}
 function catOk(b,f){if(f.dept&&b.dept!==f.dept)return false;if(f.cert&&!b.certified)return false;if(f.vals.length&&!f.vals.every(v=>(b.v||[]).includes(v)))return false;return true}
 function catRoute(d,route,p){
