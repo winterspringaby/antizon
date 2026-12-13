@@ -1,0 +1,89 @@
+name: Refresh brands and deploy
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # nightly, 09:17 UTC (1:17am Los Angeles)
+  workflow_dispatch:
+    inputs:
+      skip_bcorp:
+        description: "Skip the B Corp directory step (use cached data)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      NETLIFY_SITE_ID: b288a843-f32c-4fa8-a42a-75e65f982374
+      BCORP_MINUTES: "170"
+      STORE_MINUTES: "60"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore crawl data
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/bcorp.json
+            data/stores.json
+            data/products.json
+          key: antizon-data-${{ github.run_id }}
+          restore-keys: antizon-data-
+
+      - name: Tests
+        run: node --test test/*.test.mjs
+
+      - name: B Corp directory (public sitemap and company pages)
+        if: ${{ !inputs.skip_bcorp }}
+        run: node scripts/bcorp.mjs
+        continue-on-error: true
+
+      - name: Find each brand's public store feed
+        run: node scripts/stores.mjs
+        continue-on-error: true
+
+      - name: Build the product index
+        run: node scripts/products.mjs
+
+      - name: Save crawl data
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/bcorp.json
+            data/stores.json
+            data/products.json
+          key: antizon-data-${{ github.run_id }}
+
+      - name: Summary
+        if: always()
+        run: |
+          node -e "
+          const fs=require('fs');const r=f=>{try{return JSON.parse(fs.readFileSync(f))}catch{return null}};
+          const b=r('data/bcorp.json')||{},s=r('data/stores.json')||{},p=r('data/products.json');
+          const lines=['### Antizon refresh','','| | count |','|---|---|',
+            '| B Corp pages crawled | '+Object.keys(b).length+' |',
+            '| Store feeds checked | '+Object.keys(s).length+' |',
+            '| Brands with a live store | '+Object.values(s).filter(x=>x.ok).length+' |',
+            '| Brands in the index | '+(p?p.brands.length:0)+' |',
+            '| Products in the index | '+(p?p.items.length:0)+' |'];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');console.log(lines.join('\n'));"
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN secret is not set, so the site was not deployed. Add it under Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          npx -y netlify-cli@latest deploy --prod --dir site --functions netlify/functions --site "$NETLIFY_SITE_ID" --message "Nightly refresh $(date -u +%F)"

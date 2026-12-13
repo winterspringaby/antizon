@@ -1,0 +1,343 @@
+[
+ {
+  "id": "kotn",
+  "name": "Kotn",
+  "dept": "clothes",
+  "domain": "kotn.com",
+  "cur": "USD",
+  "values": [
+   "ft",
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Everyday basics made under fair conditions. Profits help fund schools in cotton-farming communities."
+ },
+ {
+  "id": "girlfriend",
+  "name": "Girlfriend Collective",
+  "dept": "clothes",
+  "domain": "girlfriend.com",
+  "cur": "USD",
+  "values": [
+   "rc",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Activewear made from recycled materials in factories with fair wages and safe conditions."
+ },
+ {
+  "id": "tentree",
+  "name": "tentree",
+  "dept": "clothes",
+  "domain": "www.tentree.com",
+  "cur": "CAD",
+  "values": [
+   "gb"
+  ],
+  "certs": [],
+  "blurb": "Sustainably made clothing that plants trees with every purchase."
+ },
+ {
+  "id": "able",
+  "name": "ABLE",
+  "dept": "clothes",
+  "domain": "ableclothing.com",
+  "cur": "USD",
+  "values": [
+   "sw",
+   "ft"
+  ],
+  "certs": [],
+  "blurb": "Bags and jewelry made by fairly paid women, with a mission to end generational poverty."
+ },
+ {
+  "id": "avocado",
+  "name": "Avocado",
+  "dept": "home",
+  "domain": "www.avocadogreenmattress.com",
+  "cur": "USD",
+  "values": [
+   "cn",
+   "org"
+  ],
+  "certs": [],
+  "blurb": "Natural, nontoxic mattresses and pillows from a certified climate neutral company."
+ },
+ {
+  "id": "grove",
+  "name": "Grove Collaborative",
+  "dept": "home",
+  "domain": "grove.co",
+  "cur": "USD",
+  "values": [
+   "cf",
+   "pf",
+   "cn"
+  ],
+  "certs": [],
+  "blurb": "Nontoxic, cruelty-free cleaning and personal care, delivered, with a push to cut plastic."
+ },
+ {
+  "id": "credo",
+  "name": "Credo Beauty",
+  "dept": "beauty",
+  "domain": "credobeauty.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "A large clean beauty retailer with strict standards for ingredients and packaging."
+ },
+ {
+  "id": "detox",
+  "name": "The Detox Market",
+  "dept": "beauty",
+  "domain": "thedetoxmarket.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "Natural beauty and wellness, vetted for clean ingredients and cruelty-free formulas."
+ },
+ {
+  "id": "blkgrn",
+  "name": "BLK + GRN",
+  "dept": "beauty",
+  "domain": "blkgrn.com",
+  "cur": "USD",
+  "values": [
+   "bo",
+   "cf"
+  ],
+  "certs": [],
+  "blurb": "A marketplace of natural, nontoxic products made by Black artisans."
+ },
+ {
+  "id": "allbirds",
+  "name": "Allbirds",
+  "dept": "clothes",
+  "domain": "www.allbirds.com",
+  "cur": "USD",
+  "values": [],
+  "certs": [
+   [
+    "bcorp",
+    "https://bcorporation.net/directory/allbirds-inc"
+   ]
+  ],
+  "blurb": "Shoes and clothes made from wool, tree fiber and sugarcane."
+ },
+ {
+  "id": "wgac",
+  "name": "Who Gives A Crap",
+  "dept": "home",
+  "domain": "us.whogivesacrap.org",
+  "cur": "USD",
+  "values": [
+   "gb",
+   "pf"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/who-gives-a-crap"
+   ]
+  ],
+  "blurb": "Recycled and bamboo toilet paper, tissues and paper towels. Gives half its profits to help build toilets."
+ },
+ {
+  "id": "pela",
+  "name": "Pela",
+  "dept": "electronics",
+  "domain": "pelacase.com",
+  "cur": "USD",
+  "values": [
+   "lw"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/pela"
+   ],
+   [
+    "climate",
+    "https://explore.changeclimate.org/brand/pela"
+   ]
+  ],
+  "blurb": "Compostable phone cases and accessories."
+ },
+ {
+  "id": "cotopaxi",
+  "name": "Cotopaxi",
+  "dept": "clothes",
+  "domain": "www.cotopaxi.com",
+  "cur": "USD",
+  "values": [
+   "gb",
+   "lw"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/cotopaxi"
+   ]
+  ],
+  "blurb": "Outdoor gear, bags and jackets, some made from leftover fabric. Gives 1% of revenue to fight poverty."
+ },
+ {
+  "id": "beeswrap",
+  "name": "Bee’s Wrap",
+  "dept": "home",
+  "domain": "beeswrap.com",
+  "cur": "USD",
+  "values": [
+   "pf",
+   "lw"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/bees-wrap"
+   ]
+  ],
+  "blurb": "Beeswax food wraps that replace plastic wrap."
+ },
+ {
+  "id": "klean",
+  "name": "Klean Kanteen",
+  "dept": "home",
+  "domain": "www.kleankanteen.com",
+  "cur": "USD",
+  "values": [
+   "gb"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://bcorporation.net/directory/klean-kanteen"
+   ],
+   [
+    "climate",
+    "https://explore.changeclimate.org/brand/klean-kanteen"
+   ]
+  ],
+  "blurb": "Stainless steel bottles, tumblers and food containers. Family and employee owned."
+ },
+ {
+  "id": "altereco",
+  "name": "Alter Eco",
+  "dept": "food",
+  "domain": "www.alterecofoods.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://bcorporation.net/en-us/find-a-b-corp/company/alter-eco"
+   ],
+   [
+    "climate",
+    "https://explore.changeclimate.org/brand/alter-eco"
+   ]
+  ],
+  "blurb": "Organic, fair trade chocolate and snacks."
+ },
+ {
+  "id": "guayaki",
+  "name": "Guayakí",
+  "dept": "food",
+  "domain": "guayaki.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://bcorporation.net/en-us/find-a-b-corp/company/guayaki-sustainable-rainforest-products"
+   ]
+  ],
+  "blurb": "Organic, fair trade yerba mate, loose and canned."
+ },
+ {
+  "id": "numi",
+  "name": "Numi Organic Tea",
+  "dept": "food",
+  "domain": "shop.numitea.com",
+  "cur": "USD",
+  "values": [
+   "org",
+   "ft"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea"
+   ],
+   [
+    "climate",
+    "https://explore.changeclimate.org/brand/numi-organic-tea"
+   ]
+  ],
+  "blurb": "Organic teas, many of them Fair Trade Certified."
+ },
+ {
+  "id": "equal",
+  "name": "Equal Exchange",
+  "dept": "food",
+  "domain": "shop.equalexchange.coop",
+  "cur": "USD",
+  "values": [
+   "ft",
+   "org"
+  ],
+  "certs": [
+   [
+    "ftf",
+    "https://fairtradefederation.org/members/equal-exchange/"
+   ]
+  ],
+  "blurb": "A worker-owned co-op selling fair trade coffee, tea and chocolate."
+ },
+ {
+  "id": "plaine",
+  "name": "Plaine Products",
+  "dept": "beauty",
+  "domain": "www.plaineproducts.com",
+  "cur": "USD",
+  "values": [
+   "pf",
+   "cf"
+  ],
+  "certs": [
+   [
+    "bcorp",
+    "https://www.bcorporation.net/en-us/find-a-b-corp/company/plaine-products"
+   ]
+  ],
+  "blurb": "Shampoo, soap and lotion in returnable, refillable aluminum bottles."
+ },
+ {
+  "id": "attitude",
+  "name": "ATTITUDE",
+  "dept": "beauty",
+  "domain": "www.attitudeliving.com",
+  "cur": "USD",
+  "values": [
+   "cf"
+  ],
+  "certs": [
+   [
+    "ewg",
+    "https://attitudeliving.com/ewg-verified"
+   ]
+  ],
+  "blurb": "Natural personal care and cleaning products, many of them EWG Verified."
+ }
+]

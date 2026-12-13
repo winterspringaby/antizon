@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antizon</title>
+<meta name="claude:search" content="Antizon is a shopping site for buying things from ethical companies instead of Amazon. Paste a product link or type what you need, see real in-stock products from fair-labor, low-waste and independent stores, add them to one cart, and check out at each store's own checkout. Deep green hero with a big paste box, white product cards, and a cart grouped by store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0b120e);--card:light-dark(#fff,#141d18);--ink:light-dark(#10201a,#e7eee9);--mute:light-dark(#56665d,#9fb2a7);--line:light-dark(#dde4df,#26352d);--g:#0f3a2a;--g2:#185a41;--lime:#c6ec5a;--link:light-dark(#0b6a4a,#9be0b8);--tag:light-dark(#e6f4dc,#1e3826);--tagk:light-dark(#22592f,#c3eaa9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding-block:14px}
+.logo{display:inline-flex;flex-direction:column;color:#fff;text-decoration:none;line-height:1}
+.logo b{font-size:28px;font-weight:900;letter-spacing:-.04em}
+.logo svg{width:80px;height:10px;margin-top:3px}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top nav button{background:none;border:0;color:#fff;font-weight:600;padding:10px 12px;border-radius:99px;min-height:44px}
+.top nav button:hover{background:#ffffff1a}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;background:var(--lime)!important;color:var(--g)!important;font-weight:800!important;padding:10px 16px!important}
+.cartbtn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.3;fill:none}
+.cartbtn i{font-style:normal;background:var(--g);color:var(--lime);border-radius:99px;min-width:22px;padding:0 6px;font-size:13px;line-height:22px;text-align:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center;padding-block:clamp(24px,5vw,64px) clamp(32px,6vw,80px);transition:padding .2s}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;font-weight:900;letter-spacing:-.035em;margin:0 0 14px}
+.hero .lede{font-size:clamp(17px,1.5vw,20px);max-width:36em;margin:0 0 22px;color:#d9e8de}
+.paste{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 10px 30px #0004}
+.paste input{flex:1;border:0;background:none;color:#10201a;font-size:18px;padding:10px 12px;min-height:52px;outline-offset:-3px}
+.paste button{border:0;border-radius:11px;background:var(--lime);color:var(--g);font-weight:900;font-size:17px;padding:0 22px;min-height:52px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:15px;color:#cfe0d5}
+.try button{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:99px;padding:7px 13px;font-size:14px;min-height:36px}
+.try button:hover{background:#ffffff26}
+.art{width:100%;max-height:380px}
+.hero.compact .hgrid{grid-template-columns:minmax(0,1fr);padding-block:6px 22px}
+.hero.compact h1,.hero.compact .lede,.hero.compact .art,.hero.compact .try{display:none}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.art{max-height:220px;order:-1}.top nav .tx{display:none}}
+@media(max-width:520px){.paste{flex-direction:column}.paste button{min-height:48px}}
+</style>
+<header class="hero" id="hero">
+  <div class="wrap top">
+    <a class="logo" href="#" id="logo" aria-label="Antizon home"><b>antizon</b><svg viewBox="0 0 80 10" aria-hidden="true"><path d="M2 5h56" stroke="#c6ec5a" stroke-width="2.4" stroke-linecap="round"/><path d="M58 5c4-5 13-6 19-3-3 6-11 8-19 3z" fill="#c6ec5a"/></svg></a>
+    <nav aria-label="Main">
+      <button id="storesbtn" class="tx">The stores</button>
+      <button id="howbtn" class="tx">How it works</button>
+      <button id="faqbtn" class="tx">FAQ</button>
+      <button class="cartbtn" id="cartbtn" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.4 12H6.4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Cart <i id="ccount">0</i></button>
+    </nav>
+  </div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Paste a link.<br>Buy it better.</h1>
+      <p class="lede">Drop in a link to what you were about to buy, from Amazon or anywhere, or just type it. Antizon finds it from companies that pay fairly, waste less and support makers.</p>
+      <form class="paste" id="pf" role="search">
+        <label class="vh" for="q">Product link or what you're looking for</label>
+        <input id="q" type="search" placeholder="Paste a link, or type “hand soap”" autocomplete="off" enterkeyhint="search">
+        <button>Find it</button>
+      </form>
+      <div class="try" id="try">Try:</div>
+    </div>
+    <svg class="art" viewBox="0 0 360 320" aria-hidden="true">
+      <ellipse cx="180" cy="304" rx="140" ry="11" fill="#00000040"/>
+      <path d="M96 118l42-14h150l-36 14z" fill="#5b3d22"/>
+      <rect x="150" y="34" width="44" height="104" rx="4" transform="rotate(-8 172 86)" fill="#1f6f7a"/><rect x="150" y="34" width="10" height="104" transform="rotate(-8 172 86)" fill="#17555d"/>
+      <rect x="208" y="56" width="40" height="80" rx="11" fill="#f0b04a"/><rect x="220" y="34" width="16" height="26" rx="3" fill="#d98b2b"/><rect x="212" y="80" width="32" height="30" rx="4" fill="#f6e7c8"/>
+      <path d="M112 118c-6-40 8-70 30-84 4 30-6 60-30 84z" fill="#5fae5a"/><path d="M112 118c-20-28-46-36-64-30 10 24 34 32 64 30z" fill="#3f8f4e"/><path d="M118 118c10-30 34-50 58-52-6 26-28 44-58 52z" fill="#8fd3a0"/>
+      <path d="M96 118h156l12 182H84z" fill="#c99558"/><path d="M252 118l36-14 6 176-30 20z" fill="#a8743f"/><path d="M96 118h156v14H96z" fill="#d9a96c"/>
+      <path d="M130 120c0-40 50-40 50 0M200 120c0-40 50-40 50 0" stroke="#8a5e31" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M148 236c0-34 22-54 56-56 0 32-22 54-56 56zM148 236l30-30" stroke="#f6ecd8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.res{padding-block:22px 8px}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
+.rh h2{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.rh p{margin:0;color:var(--mute)}
+.insteadof{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;margin-bottom:10px;max-width:100%}
+.insteadof span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.pc{background:var(--card);border-radius:16px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.pimg{display:block;background:#fff;border-radius:10px;aspect-ratio:1;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain;display:block}
+.pc h3{margin:4px 2px 0;font-size:16px;line-height:1.3;font-weight:700}
+.pc h3 a{color:inherit;text-decoration:none}.pc h3 a:hover{text-decoration:underline}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px}
+.price{font-size:20px;font-weight:900}
+.by{background:none;border:0;padding:0;color:var(--link);font-size:14px;font-weight:600;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px}
+.tag{font-size:12.5px;font-weight:700;background:var(--tag);color:var(--tagk);border-radius:6px;padding:2px 7px}
+.pv,.bv{padding-block:22px 10px}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 8px}.crumb a{color:var(--link)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.gal .main{background:#fff;border-radius:16px;aspect-ratio:1;overflow:hidden;border:1px solid var(--line)}
+.gal .main img{width:100%;height:100%;object-fit:contain;display:block}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;width:68px;height:68px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:0;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--g)}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.vstore{font-weight:700;color:var(--link);text-decoration:none}.vstore:hover{text-decoration:underline}
+.pinfo h1{font-size:clamp(26px,3vw,38px);line-height:1.1;margin:6px 0 8px;font-weight:900;letter-spacing:-.02em}
+.pprice{font-size:30px;font-weight:900;margin:4px 0 10px}
+.opt{margin:16px 0}.opt b{display:block;margin-bottom:6px;font-size:15px}.opt b span{font-weight:400;color:var(--mute)}
+.ovals{display:flex;flex-wrap:wrap;gap:8px}
+.ovals button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.ovals button[aria-pressed=true]{border-color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.ovals button.na{opacity:.45;text-decoration:line-through}
+.buyrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin-top:18px;align-items:center}
+.buyrow .add{margin:0}.buyrow .qty{margin:0}
+.buynow{border:0;border-radius:99px;background:var(--lime);color:var(--g);font-weight:900;min-height:44px}
+.buynow:disabled,.buyrow .add:disabled{opacity:.5;cursor:not-allowed}
+.handoff{font-size:14px;color:var(--mute);margin:10px 0 0}
+.desc{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.desc p{margin:0 0 10px}
+#pmore h2,.bv h2{font-size:24px;font-weight:900;letter-spacing:-.01em;margin:34px 0 12px}
+.seeall{display:inline-block;margin-top:10px;font-weight:700}
+.bh{display:flex;gap:16px;align-items:flex-start;margin-bottom:12px}
+.mono.big{width:64px;height:64px;font-size:22px;border-radius:16px}
+.bh h1{margin:0 0 8px;font-size:clamp(28px,3.4vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.bh .note{margin:8px 0 0}
+.bsearch{display:flex;gap:8px;margin:6px 0 16px;max-width:560px}
+.bsearch input{flex:1;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-size:16px;background:var(--card)}
+.bsearch button{border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;padding:0 18px;min-height:46px}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}.buyrow{grid-template-columns:auto 1fr}.buyrow .buynow{grid-column:1/-1}}
+.co.big{font-size:17px;min-height:54px;background:var(--lime);color:var(--g)}
+.co.alt{background:var(--card);color:var(--g);border:1px solid var(--line);min-height:44px;font-size:15px}
+.costeps{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
+.costeps span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--bg);border:1px solid var(--line)}
+.costeps span.done{background:var(--tag);color:var(--tagk);border-color:transparent}
+.keep{width:100%;border:0;background:none;color:var(--link);font-weight:700;min-height:44px;margin-top:6px}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:800;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;line-height:1;color:var(--g2)}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin:0 0 16px;color:var(--ink)}
+.certs{display:flex;flex-wrap:wrap;gap:5px;margin:2px}
+.cert{font-size:12.5px;font-weight:800;background:var(--g);color:var(--lime);border-radius:6px;padding:2px 8px;text-decoration:none}
+a.cert:hover{text-decoration:underline}
+.drawer .certs{margin:0 0 10px}
+.vsrc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:8px}
+.vsrc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.vsrc a:hover{border-color:var(--g2)}
+.vsrc b{display:block;font-size:17px}.vsrc small{color:var(--mute);font-size:14px}
+.add{margin-top:auto;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:800;min-height:44px}
+.add:hover{background:var(--g2)}.add[data-state=added]{background:var(--lime);color:var(--g)}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:330px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.note{color:var(--mute);font-size:15px;margin:4px 0 14px}
+.more h3{font-size:20px;font-weight:800;margin:30px 0 4px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;margin-top:10px}
+.links a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:52px}
+.links a small{display:block;color:var(--mute);font-size:13px}
+.links a b{font-weight:700}.links a:hover{border-color:var(--g2)}
+.links a.ewg{grid-column:1/-1;background:var(--tag);border-color:transparent}
+.links a.ewg b{color:var(--tagk)}
+.links svg{flex:none;width:18px;height:18px;stroke:var(--link);stroke-width:2.2;fill:none}
+</style>
+<main>
+<section class="wrap res" id="res" hidden aria-live="polite">
+  <div id="rhead"></div>
+  <div class="chips" id="fchips" role="group" aria-label="Filters"></div>
+  <div id="live"></div>
+  <div class="more" id="more"></div>
+</section>
+
+<style>
+.homes{padding-block:30px 10px}
+.homes h2{font-size:clamp(24px,2.6vw,34px);font-weight:900;letter-spacing:-.02em;margin:0 0 4px;line-height:1.1}
+.homes .sub{color:var(--mute);margin:0 0 16px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.row>*{scroll-snap-align:start}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--g);font-weight:900;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:18px}.step p{margin:0;color:var(--mute);font-size:15px}
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.sbtn{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sbtn:hover{border-color:var(--g2)}
+.mono{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--g);color:var(--lime)}
+.sbtn span{display:flex;flex-direction:column;line-height:1.3}.sbtn small{color:var(--mute);font-size:13px}
+.sbtn .live-dot{display:inline-block;font-size:12px;font-weight:800;color:var(--tagk);background:var(--tag);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+</style>
+<section class="wrap pv" id="pview" hidden><div id="pmain"></div><section id="pmore"></section></section>
+<section class="wrap bv" id="bview" hidden></section>
+<div id="home">
+<section class="wrap homes" aria-labelledby="h-picks">
+  <h2 id="h-picks">In stock right now</h2>
+  <p class="sub">A few things from the stores Antizon can search live.</p>
+  <div class="row" id="picks"></div>
+</section>
+<section class="wrap homes" id="how" aria-labelledby="h-how">
+  <h2 id="h-how">How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Paste or type</h3><p>A link from Amazon or any shop, or just the thing you need. Antizon reads the product name from the link.</p></div>
+    <div class="step"><b>2</b><h3>Pick from better stores</h3><p>Real, in-stock products from companies with fair labor, less waste, secondhand stock or independent makers.</p></div>
+    <div class="step"><b>3</b><h3>One cart, store checkout</h3><p>Add from any store. At checkout, each store's cart opens already filled, on that store's own secure checkout.</p></div>
+  </div>
+</section>
+<section class="wrap homes" id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions</h2>
+  <div class="faq"><details><summary>What is ethical consumption?</summary><p>Choosing what you buy by its effect on people and the planet, not just price. That means asking how the workers who made it are paid and treated, what it’s made from and how much waste it leaves, and where your money goes afterward. Buying less, buying secondhand and buying from companies that are independently certified all count. Antizon makes the last part easy: every brand here has a certification or a clear public commitment, and you can see which.</p></details><details><summary>Do you offer free shipping?</summary><p>Antizon doesn’t ship anything itself. Each brand ships its own order from its own warehouse, using its own shipping rates. Most brands offer free shipping once your order passes a minimum, so it usually pays to get several things from the same brand in one order. Your cart groups items by brand, so you can see how much you have from each before you check out.</p></details><details><summary>How do brands get on Antizon?</summary><p>Brands marked with a ✓ are checked against the certifier’s own public directory: B Lab for B Corps, Change Climate for the Climate Label, EWG for EWG Verified and the Fair Trade Federation for fair trade. We don’t take a brand’s word for it. Other stores come from public lists of Amazon alternatives, and their notes describe the company’s own claims. Certifications can lapse, so we recheck them.</p></details><details><summary>How does checkout work?</summary><p>Build your cart on Antizon, then press Check out. Antizon sends your items to that brand’s own secure checkout, already in the cart, and you pay there. If your cart has items from more than one brand, checkout goes one brand at a time, and the same button takes you to the next one.</p></details><details><summary>Are the prices the same as on the brand’s site?</summary><p>Yes. Prices and stock come live from each brand’s store, and Antizon adds no markup. The brand’s checkout shows the final price, including tax and shipping.</p></details><details><summary>What about returns and exchanges?</summary><p>You buy directly from the brand, so the brand’s own return policy applies, and you’ll get order and return emails from them.</p></details><details><summary>Is Antizon affiliated with Amazon?</summary><p>No. Antizon is independent, and it exists to make buying from better companies as easy as buying from Amazon.</p></details><details><summary>What happens to my data?</summary><p>Your cart and recent searches stay in your browser on this device. Nothing goes to a brand until you choose to check out there.</p></details></div>
+</section>
+<section class="wrap homes" id="verify" aria-labelledby="h-verify">
+  <h2 id="h-verify">How brands get in</h2>
+  <p class="sub">Brands marked ✓ are checked against the certifier’s own public directory, not the brand’s say-so, and the list refreshes automatically so lapsed certifications drop off. Tap any badge to see the listing.</p>
+  <div class="vsrc">
+    <a href="https://www.bcorporation.net/en-us/find-a-b-corp/" target="_blank" rel="noopener"><b>✓ B Corp</b><small>B Lab’s directory of companies audited on worker, community and environmental impact.</small></a>
+    <a href="https://explore.changeclimate.org/" target="_blank" rel="noopener"><b>✓ Climate Label</b><small>Change Climate’s list of brands that measure, fund and cut their emissions.</small></a>
+    <a href="https://www.ewg.org/ewgverified/personal-care.php" target="_blank" rel="noopener"><b>✓ EWG Verified</b><small>Personal care products that meet EWG’s strictest ingredient standards.</small></a>
+    <a href="https://fairtradefederation.org/" target="_blank" rel="noopener"><b>✓ Fair Trade Federation</b><small>Businesses committed to fair trade across their whole operation.</small></a>
+  </div>
+</section>
+<section class="wrap homes" id="storesec" aria-labelledby="h-stores">
+  <h2 id="h-stores">The stores</h2>
+  <p class="sub">Certified brands first. Searchable live where marked; the rest open their own search. Other notes summarize each company’s own claims. <b id="scount"></b></p>
+  <form class="bsearch" id="sfindf" role="search" onsubmit="return false"><label class="vh" for="sfind">Find a brand</label><input id="sfind" type="search" placeholder="Find a brand" autocomplete="off"></form>
+  <div class="stores" id="stores"></div>
+</section>
+</div>
+</main>
+
+<style>
+.foot{margin-top:40px;background:var(--g);color:#d4e4da;font-size:14px}
+.foot .wrap{padding-block:26px 34px}.foot b{color:#fff;font-size:20px;font-weight:900}
+.foot p{margin:8px 0 0;max-width:62em}
+.ov{position:fixed;inset:0;background:#000a;z-index:40;display:flex}
+.drawer{background:var(--card);color:var(--ink);width:min(440px,100vw);height:100%;overflow-y:auto;padding:20px;margin-left:auto;position:relative;display:flex;flex-direction:column}
+.drawer h2{margin:0 44px 12px 0;font-size:26px;font-weight:900;line-height:1.1}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}
+.lead{color:var(--mute);margin:0 0 12px;font-size:15px}
+.shop{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.shop h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.li img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.li .t{font-size:15px;line-height:1.3}.li small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:800}
+.qty .rm{width:auto;border:0;border-radius:6px;color:var(--mute);margin-left:auto;font-weight:600;font-size:14px;padding:0 6px}
+.co{display:grid;place-items:center;min-height:48px;border-radius:99px;background:var(--g);color:#fff;font-weight:800;text-decoration:none;margin-top:10px;text-align:center;padding:0 14px}
+.co.done{background:var(--tag);color:var(--tagk)}
+.vopts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.vopts button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.vopts button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.vimg{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;z-index:50;box-shadow:0 8px 24px #0005}
+.toast button{background:none;border:0;color:var(--lime);font-weight:800;margin-left:10px}
+</style>
+<footer class="foot"><div class="wrap">
+  <b>antizon</b> <span>· prototype</span>
+  <p>Products, prices and stock come live from each store and may change at checkout. Checkout happens on each store's own site. Certifications marked ✓ were checked against each certifier’s directory in December 2026 and can lapse. Other store notes summarize each company's own claims. Antizon is not affiliated with Amazon.</p>
+</div></footer>
+
+<div class="ov" id="ov" hidden><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><h2 id="dt"></h2><div id="db"></div></aside></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V={ft:'Fair labor',sh:'Secondhand',sm:'Independent makers',org:'Organic',pf:'Low plastic',lw:'Less waste',cn:'Carbon neutral',gb:'Gives back',cf:'Cruelty-free',bo:'Black-owned',sw:'Supports women',local:'Supports local shops',usa:'Made in USA',np:'Nonprofit',rent:'Rent, don’t buy',rc:'Recycling'};
+const D=[
+ {id:'food',n:'Food and grocery',nav:'Groceries'},
+ {id:'home',n:'Home',nav:'Home'},
+ {id:'clothes',n:'Clothing',nav:'Clothing'},
+ {id:'beauty',n:'Beauty',nav:'Beauty'},
+ {id:'books',n:'Books',nav:'Books'},
+ {id:'electronics',n:'Electronics',nav:'Electronics',note:'Few truly ethical options here. These are retailers other than Amazon, plus a way to recycle what you replace.'},
+ {id:'kids',n:'Kids and baby',nav:'Kids'},
+ {id:'outdoor',n:'Outdoor and sports',nav:'Outdoor'},
+ {id:'pets',n:'Pets',nav:'Pets'},
+ {id:'makers',n:'Makers and gifts',nav:'Holiday gifts'}];
+const DN=Object.fromEntries(D.map(d=>[d.id,d]));
+
+// [name, dept, domain, native search prefix, note, values, keywords]
+const S={
+ thrive:['Thrive Market','food','thrivemarket.com',0,'Organic groceries by membership. Each paid membership sponsors a free one for a low-income family, and shipping is carbon neutral.','org gb cn','grocery groceries pantry organic food'],
+ azure:['Azure Standard','food','azurestandard.com',0,'Bulk organic food bought straight from independent growers and producers.','org sm','bulk organic grocery food'],
+ misfits:['Misfits Market','food','misfitsmarket.com',0,'Organic produce boxes built from fruit and vegetables that stores turned away for looks.','org lw','produce grocery groceries food delivery'],
+ grove:['Grove Collaborative','home','grove.co',0,'Nontoxic, cruelty-free cleaning and personal care, delivered, with a push to cut plastic.','cf pf cn','cleaning household home personal care'],
+ packagefree:['Package Free','home','packagefreeshop.com',0,'Reusable swaps for single-use things, from toothbrushes to food wraps.','pf lw','reusable zero waste plastic free'],
+ avocado:['Avocado','home','avocadogreenmattress.com',0,'Natural, nontoxic mattresses and pillows from a certified climate neutral company.','cn org','mattress bed sleep bedding'],
+ madetrade:['Made Trade','home','madetrade.com',0,'Homeware that must meet at least one standard: fair trade, made in the USA, heritage craft, sustainable, vegan, or POC- or women-owned.','ft usa sm','home decor furniture kitchen'],
+ littlemarket:['The Little Market','home','thelittlemarket.com',0,'A nonprofit fair trade shop selling artisan goods that create steady work for women in underserved communities.','np ft sw','artisan handmade home decor gift'],
+ kotn:['Kotn','clothes','kotn.com',0,'Everyday basics made under fair conditions. Profits help fund schools in cotton-farming communities.','ft gb','clothing clothes basic'],
+ able:['ABLE','clothes','ableclothing.com',0,'Bags and jewelry made by fairly paid women, with a mission to end generational poverty.','sw ft','accessory accessories women'],
+ tentree:['tentree','clothes','tentree.com',0,'Sustainably made clothing that plants trees with every purchase.','gb','clothing clothes outdoor'],
+ rtr:['Rent the Runway','clothes','renttherunway.com',0,'Rent designer clothes for an event instead of buying something you’ll wear once.','rent lw','designer rental clothing'],
+ girlfriend:['Girlfriend Collective','clothes','girlfriend.com',0,'Activewear made from recycled materials in factories with fair wages and safe conditions.','rc ft','activewear athletic clothing workout'],
+ credo:['Credo Beauty','beauty','credobeauty.com',0,'A large clean beauty retailer with strict standards for ingredients and packaging.','cf','beauty clean skincare makeup'],
+ yttp:['Youth to the People','beauty','youthtothepeople.com',0,'Vegan, cruelty-free skincare made from superfoods, with programs that support nonprofits.','cf gb','skincare beauty vegan'],
+ detox:['The Detox Market','beauty','thedetoxmarket.com',0,'Natural beauty and wellness, vetted for clean ingredients and cruelty-free formulas.','cf','beauty natural wellness skincare'],
+ prose:['Prose','beauty','prose.com',0,'Custom hair care made to order, which cuts overproduction and excess packaging.','lw cf','hair beauty'],
+ blkgrn:['BLK + GRN','beauty','blkgrn.com',0,'A marketplace of natural, nontoxic products made by Black artisans.','bo cf','natural black owned beauty'],
+ bookshop:['Bookshop.org','books','bookshop.org','https://bookshop.org/search?keywords=','An online bookstore that sends part of every sale to independent bookstores.','local gb','book books reading'],
+ wob:['World of Books','books','wob.com',0,'Used books with free shipping. Books that don’t sell get donated or recycled.','sh rc','used book books secondhand'],
+ bwb:['Better World Books','books','betterworldbooks.com',0,'Affordable used books. Sales help fund literacy programs and libraries.','sh gb','used book books secondhand'],
+ biblio:['Biblio','books','biblio.com',0,'A marketplace that gives independent booksellers worldwide a global reach.','sm sh','used rare book books'],
+ bestbuy:['Best Buy','electronics','bestbuy.com','https://www.bestbuy.com/site/searchpage.jsp?st=','A big electronics retailer with one of the largest take-back programs for recycling old devices.','rc','electronics tech'],
+ newegg:['Newegg','electronics','newegg.com','https://www.newegg.com/p/pl?d=','An alternative to Amazon for computers, parts and gaming gear.','','electronics computer tech'],
+ bh:['B&H','electronics','bhphotovideo.com',0,'A camera, audio and computer specialist.','','electronics camera tech'],
+ microcenter:['Micro Center','electronics','microcenter.com',0,'Computer and electronics stores with online ordering.','','electronics computer tech'],
+ etsy:['Etsy','makers','etsy.com','https://www.etsy.com/search?q=','A marketplace for independent makers that offsets the carbon from shipping.','sm cn','handmade gift vintage maker'],
+ uncommon:['Uncommon Goods','makers','uncommongoods.com',0,'Gifts from independent makers. A donation goes with each purchase to a partner you choose.','sm gb','gift gifts maker'],
+ allbirds:['Allbirds','clothes','www.allbirds.com',0,'Shoes and clothes made from wool, tree fiber and sugarcane.','','shoe shoes sneaker runner clothing'],
+ wgac:['Who Gives A Crap','home','us.whogivesacrap.org',0,'Recycled and bamboo toilet paper, tissues and paper towels. Gives half its profits to help build toilets.','gb pf','toilet paper towel tissue household'],
+ pela:['Pela','electronics','pelacase.com',0,'Compostable phone cases and accessories.','lw','phone case electronics accessory'],
+ cotopaxi:['Cotopaxi','clothes','www.cotopaxi.com',0,'Outdoor gear, bags and jackets, some made from leftover fabric. Gives 1% of revenue to fight poverty.','gb lw','backpack bag jacket outdoor clothing'],
+ beeswrap:['Bee’s Wrap','home','beeswrap.com',0,'Beeswax food wraps that replace plastic wrap.','pf lw','wrap kitchen food storage'],
+ klean:['Klean Kanteen','home','www.kleankanteen.com',0,'Stainless steel bottles, tumblers and food containers. Family and employee owned.','gb','bottle tumbler mug container kitchen'],
+ altereco:['Alter Eco','food','www.alterecofoods.com',0,'Organic, fair trade chocolate and snacks.','org ft','chocolate snack granola food'],
+ guayaki:['Guayakí','food','guayaki.com',0,'Organic, fair trade yerba mate, loose and canned.','org ft','yerba mate tea drink energy'],
+ numi:['Numi Organic Tea','food','shop.numitea.com',0,'Organic teas, many of them Fair Trade Certified.','org ft','tea drink'],
+ equal:['Equal Exchange','food','shop.equalexchange.coop',0,'A worker-owned co-op selling fair trade coffee, tea and chocolate.','ft org','coffee tea chocolate food'],
+ plaine:['Plaine Products','beauty','www.plaineproducts.com',0,'Shampoo, soap and lotion in returnable, refillable aluminum bottles.','pf cf','shampoo conditioner soap lotion beauty'],
+ attitude:['ATTITUDE','beauty','www.attitudeliving.com',0,'Natural personal care and cleaning products, many of them EWG Verified.','cf','sunscreen soap shampoo deodorant baby cleaning beauty'],
+ obws:['Official Black Wall Street','makers',null,0,'An app for finding, reviewing and supporting Black-owned businesses.','bo','black owned business directory']
+};
+
+// [store, title, icon, query, keywords]
+const I=[
+ ['thrive','Organic pantry staples','jar','organic pantry','pantry pasta olive oil cereal sauce flour'],
+ ['thrive','Coffee, tea and snacks','cup','coffee','coffee tea snack chip bar chocolate'],
+ ['thrive','Vitamins and supplements','bottle','vitamins','vitamin supplement protein probiotic'],
+ ['azure','Bulk grains, beans and flour','jar','bulk grains','grain bean rice oat flour lentil'],
+ ['azure','Raw honey and nuts','jar','honey','honey nut almond seed syrup'],
+ ['misfits','Rescued produce box','produce','produce box','produce vegetable fruit box'],
+ ['misfits','Organic fruit and vegetables','produce','organic fruit','fruit vegetable apple banana avocado'],
+ ['grove','Laundry and dish soap','bottle','laundry detergent','laundry detergent dish dishwasher soap'],
+ ['grove','Paper towels and toilet paper','box','paper towels','paper towel toilet tissue napkin'],
+ ['grove','Hand soap and cleaners','bottle','hand soap','soap cleaner spray cleaning'],
+ ['packagefree','Reusable kitchen swaps','leaf','reusable','reusable wrap straw container sponge water bottle'],
+ ['packagefree','Bamboo toothbrushes and razors','leaf','toothbrush','toothbrush toothpaste razor floss bamboo'],
+ ['avocado','Organic mattress','bed','mattress','mattress crib'],
+ ['avocado','Natural pillows and bedding','bed','pillow','pillow bedding sheet duvet comforter blanket'],
+ ['madetrade','Handwoven rugs and throws','home','rug','rug throw blanket decor'],
+ ['madetrade','Ceramics and kitchenware','cup','kitchen','kitchen mug plate bowl ceramic cookware utensil'],
+ ['madetrade','Furniture and lighting','home','furniture','furniture lamp chair table shelf light desk'],
+ ['littlemarket','Artisan baskets and decor','box','basket','basket decor storage vase'],
+ ['littlemarket','Fair trade candles','gift','candle','candle'],
+ ['kotn','Organic cotton tees','shirt','t-shirt','shirt tee top basic'],
+ ['kotn','Sweats and basics','shirt','sweatshirt','sweatshirt hoodie sweatpant pant underwear linen'],
+ ['able','Leather handbags','bag','handbag','handbag bag purse tote wallet leather'],
+ ['able','Everyday jewelry','gift','jewelry','jewelry necklace earring ring bracelet'],
+ ['tentree','Hoodies and jackets','shirt','hoodie','hoodie jacket sweater fleece coat'],
+ ['tentree','Everyday pants and tees','shirt','pants','pant shirt tee short'],
+ ['rtr','Rent a dress for an event','dress','dress','dress gown wedding party formal'],
+ ['girlfriend','Recycled leggings','shirt','leggings','legging yoga workout gym athletic'],
+ ['girlfriend','Sports bras and workout tops','shirt','sports bra','bra top workout'],
+ ['credo','Clean makeup','bottle','makeup','makeup lipstick mascara foundation concealer blush'],
+ ['credo','Sunscreen and skincare','bottle','sunscreen','sunscreen spf skincare moisturizer serum'],
+ ['yttp','Vegan cleansers and serums','bottle','cleanser','cleanser serum face wash moisturizer'],
+ ['detox','Natural deodorant and body care','bottle','deodorant','deodorant body wash lotion bath'],
+ ['prose','Custom shampoo and conditioner','bottle','shampoo','shampoo conditioner hair mask'],
+ ['blkgrn','Natural body and baby care','bottle','natural body care','baby soap body butter hair oil'],
+ ['bookshop','New books that support indie stores','book','books','book novel cookbook kid hardcover paperback'],
+ ['wob','Used books, shipped free','book','used books','used book secondhand textbook'],
+ ['bwb','Used books that fund literacy','book','used books','used book textbook'],
+ ['biblio','Rare and collectible books','book','rare books','rare edition collectible antique'],
+ ['bestbuy','Laptops and tablets','laptop','laptop','laptop computer tablet monitor'],
+ ['bestbuy','Headphones and speakers','headphones','headphones','headphone speaker audio'],
+ ['bestbuy','Phones and TVs','laptop','tv','phone tv television watch'],
+ ['bestbuy','Recycle your old electronics','box','electronics recycling','recycle recycling old'],
+ ['newegg','PC parts and gaming gear','laptop','pc parts','pc part gpu cpu keyboard mouse gaming monitor'],
+ ['bh','Cameras, lenses and audio','camera','camera','camera lens microphone tripod video'],
+ ['microcenter','Computers and components','laptop','computer','computer desktop component cable charger'],
+ ['etsy','Handmade gifts','gift','handmade gifts','handmade gift custom personalized'],
+ ['etsy','Vintage finds','gift','vintage','vintage antique'],
+ ['etsy','Art prints and decor','home','art print','art print poster wall decor'],
+ ['uncommon','Unique gifts that give back','gift','gifts','gift game puzzle'],
+ ['obws','Find Black-owned businesses','bag','black owned','black owned local business restaurant']
+];
+
+const ICON={
+ produce:'M24 15c-6-4-14 0-14 9 0 10 7 17 11 17 1.5 0 2-1 3-1s1.5 1 3 1c4 0 11-7 11-17 0-9-8-13-14-9zM24 15c0-4 2-7 5-8',
+ jar:'M16 8h16v5H16zM14 13h20v27H14zM14 22h20',
+ cup:'M10 16h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10zM34 19h3a5 5 0 0 1 0 10h-4M17 6c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7',
+ bottle:'M20 6h8v6h-8zM18 12h12v4c3 2 4 4 4 7v17H14V23c0-3 1-5 4-7zM14 26h20',
+ box:'M8 16l16-8 16 8v18l-16 8-16-8zM8 16l16 8 16-8M24 24v18',
+ leaf:'M10 38c0-18 12-28 28-28 0 16-10 28-28 28zM10 38l16-16',
+ bed:'M6 36V14M6 28h36v8M42 36v-8M10 28v-6h12v6',
+ home:'M8 22L24 9l16 13M12 19v20h24V19M20 39v-10h8v10',
+ shirt:'M17 8l-9 6 4 7 4-2v21h16V19l4 2 4-7-9-6c-1 3-4 5-7 5s-6-2-7-5z',
+ bag:'M10 16h28l-2 24H12zM18 16v-3a6 6 0 0 1 12 0v3',
+ dress:'M19 6h10l-2 8 8 26H13l8-26zM21 14h6',
+ book:'M8 10h12a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8zM40 10H28a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h13z',
+ laptop:'M10 12h28v18H10zM5 34h38l-3 4H8z',
+ headphones:'M10 30v-6a14 14 0 0 1 28 0v6M10 28h6v12h-6zM32 28h6v12h-6z',
+ camera:'M8 16h8l3-4h10l3 4h8v22H8zM24 33a6 6 0 1 0 0-12 6 6 0 0 0 0 12z',
+ gift:'M8 18h32v8H8zM11 26h26v14H11zM24 18v22M24 18c-4-6-12-6-10-1 1 2 6 1 10 1zM24 18c4-6 12-6 10-1-1 2-6 1-10 1z'
+};
+
+const STOP=new Set('the a an and or for with of to in on by from at new best pack set count oz fl inch inches size small medium large xl men mens women womens woman kid kids amazon basics basic brand premium pro max mini plus lb lbs ml cm mm x black white blue grey gray red green pink beige navy color colors free hand hands wireless bluetooth noise cancelling canceling compatible value durable portable quality heavy duty edition version model original idea ideas use home'.split(' '));
+const SYN={tee:'shirt',tshirt:'shirt',sneaker:'shoe',earbud:'headphone',airpod:'headphone',iphone:'phone',smartphone:'phone',android:'phone',macbook:'laptop',notebook:'laptop',chromebook:'laptop',ipad:'tablet',kindle:'book',novel:'book',paperback:'book',hardcover:'book',lotion:'lotion',moisturiser:'moisturizer',couch:'furniture',sofa:'furniture',chair:'furniture',table:'furniture',duvet:'bedding',comforter:'bedding',purse:'handbag',tote:'bag',backpack:'bag',jean:'pant',trouser:'pant',sweatpant:'pant',jogger:'pant',detergent:'laundry',vitamin:'vitamin',snack:'snack',espresso:'coffee',candy:'chocolate',diaper:'baby',wipe:'baby',kitchenware:'kitchen',pan:'cookware',pot:'cookware',skillet:'cookware',knife:'utensil',bra:'bra',hoody:'hoodie',sweatshirt:'sweatshirt',television:'tv',speaker:'speaker',cleanser:'cleanser',facewash:'cleanser',conditioner:'conditioner',deodorant:'deodorant',sunblock:'sunscreen',towel:'towel',lightbulb:'light',bulb:'light',lamp:'lamp'};
+function norm(w){
+ w=w.toLowerCase();
+ if(SYN[w])return SYN[w];
+ if(w.length>4&&w.endsWith('ies'))w=w.slice(0,-3)+'y';
+ else if(w.length>4&&w.endsWith('es')&&/(ch|sh|x|ss)es$/.test(w))w=w.slice(0,-2);
+ else if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))w=w.slice(0,-1);
+ return SYN[w]||w;
+}
+const ATTR=new Set('organic natural recycled bamboo vegan used handmade eco sustainable fair trade local vintage clean nontoxic biodegradable reusable cotton'.split(' '));
+function toks(s){return String(s).toLowerCase().replace(/t-shirt/g,'tshirt').split(/[^a-z]+/).filter(w=>w.length>1&&!STOP.has(w)).map(norm).filter(w=>!STOP.has(w))}
+
+
+const ST={};
+for(const [id,a] of Object.entries(S))ST[id]={id,n:a[0],d:a[1],u:a[2],s:a[3],b:a[4],v:a[5]?a[5].split(' '):[],k:new Set(toks(a[6]))};
+const IT=I.map(([s,t,ic,q,kw])=>({key:s+'|'+t,s,t,ic,q,d:ST[s].d,kw:new Set(toks(kw+' '+q)),tt:new Set(toks(t))}));
+
+const LIVE={
+ kotn:{d:'kotn.com',seed:'tee'},
+ girlfriend:{d:'girlfriend.com',seed:'legging'},
+ tentree:{d:'www.tentree.com',seed:'hoodie',cur:'CA$'},
+ able:{d:'ableclothing.com',seed:'bag'},
+ avocado:{d:'www.avocadogreenmattress.com',seed:'pillow'},
+ grove:{d:'grove.co',seed:'soap'},
+ credo:{d:'credobeauty.com',seed:'serum'},
+ detox:{d:'thedetoxmarket.com',seed:'deodorant'},
+ blkgrn:{d:'blkgrn.com',seed:'soap'},
+ allbirds:{d:'www.allbirds.com',seed:'runner'},
+ wgac:{d:'us.whogivesacrap.org',seed:'toilet paper'},
+ pela:{d:'pelacase.com',seed:'case'},
+ cotopaxi:{d:'www.cotopaxi.com',seed:'backpack'},
+ beeswrap:{d:'beeswrap.com',seed:'wrap'},
+ klean:{d:'www.kleankanteen.com',seed:'bottle'},
+ altereco:{d:'www.alterecofoods.com',seed:'chocolate'},
+ guayaki:{d:'guayaki.com',seed:'yerba'},
+ numi:{d:'shop.numitea.com',seed:'tea'},
+ equal:{d:'shop.equalexchange.coop',seed:'coffee'},
+ plaine:{d:'www.plaineproducts.com',seed:'shampoo'},
+ attitude:{d:'www.attitudeliving.com',seed:'sunscreen'}
+};
+// Certifications checked against each certifier's own directory (Dec 2026)
+const CERTS={
+ bcorp:{n:'B Corp',src:'B Lab directory'},
+ climate:{n:'Climate Label',src:'Change Climate'},
+ ewg:{n:'EWG Verified',src:'EWG Verified (select products)'},
+ ftf:{n:'Fair Trade Federation',src:'Fair Trade Federation members'}
+};
+const CERTIFIED={
+ allbirds:[['bcorp','https://bcorporation.net/directory/allbirds-inc']],
+ wgac:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/who-gives-a-crap']],
+ pela:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/pela'],['climate','https://explore.changeclimate.org/brand/pela']],
+ cotopaxi:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/cotopaxi']],
+ beeswrap:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/bees-wrap']],
+ klean:[['bcorp','https://bcorporation.net/directory/klean-kanteen'],['climate','https://explore.changeclimate.org/brand/klean-kanteen']],
+ altereco:[['bcorp','https://bcorporation.net/en-us/find-a-b-corp/company/alter-eco'],['climate','https://explore.changeclimate.org/brand/alter-eco']],
+ guayaki:[['bcorp','https://bcorporation.net/en-us/find-a-b-corp/company/guayaki-sustainable-rainforest-products']],
+ numi:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea'],['climate','https://explore.changeclimate.org/brand/numi-organic-tea']],
+ equal:[['ftf','https://fairtradefederation.org/members/equal-exchange/']],
+ plaine:[['bcorp','https://www.bcorporation.net/en-us/find-a-b-corp/company/plaine-products']],
+ attitude:[['ewg','https://attitudeliving.com/ewg-verified']]
+};
+function certBadges(id,links){const c=CERTIFIED[id];if(!c)return '';return '<div class="certs">'+c.map(([k,u])=>links?'<a class="cert" href="'+esc(u)+'" target="_blank" rel="noopener">✓ '+esc(CERTS[k].n)+'</a>':'<span class="cert">✓ '+esc(CERTS[k].n)+'</span>').join('')+'</div>'}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const state={q:'',from:null,book:false,dept:'',vals:new Set(),cert:false,map:{},cart:store.get('antizon:cart:v1',[]),opened:new Set()};
+if(!Array.isArray(state.cart))state.cart=[];state.cart=state.cart.filter(l=>l&&l.vid&&LIVE[l.s]&&l.qty>0);
+
+function shop(st,q){
+ const e=encodeURIComponent(q);
+ if(st.s)return st.s+e;
+ if(st.u)return 'https://www.google.com/search?q='+e+'+site%3A'+st.u;
+ return 'https://www.google.com/search?q='+encodeURIComponent(st.n+' '+q);
+}
+function money(n,id){n=Number(n);if(!isFinite(n))return '';return (LIVE[id]&&LIVE[id].cur||'$')+(n%1?n.toFixed(2):n.toFixed(0))}
+function initials(n){return n.replace(/^The /,'').split(/[\s+&.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+
+function parseLink(s){
+ const raw=s.trim();
+ if(!/^(https?:\/\/|www\.|[a-z0-9-]+\.[a-z.]{2,}\/)/i.test(raw))return null;
+ let u;try{u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)}catch(e){return null}
+ const host=u.hostname.replace(/^www\./,'');
+ const amazon=/(^|\.)amazon\.[a-z.]+$|^amzn\.|^a\.co$/i.test(host);
+ if(/^(amzn\.to|a\.co|amzn\.eu)$/i.test(host))return {title:'',amazon};
+ const k=u.searchParams.get('k')||u.searchParams.get('q')||u.searchParams.get('query')||u.searchParams.get('field-keywords');
+ if(k)return {title:k,amazon};
+ const seg=u.pathname.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
+ let slug='',book=false;
+ const i=seg.findIndex(x=>x==='dp'||x==='gp');
+ if(i>0){slug=seg[i-1];book=/^\d{9}[\dX]$/i.test(seg[i+1]||'')}
+ else if(i<0){
+  // any shop: take the longest wordy path segment, e.g. /products/organic-cotton-tee or /ip/Sony-Headphones/123
+  const cands=seg.filter(x=>/[a-z]{3,}/i.test(x)&&/[-_ ]/.test(x)&&!/^(products?|collections?|shop|ip|p|dp|item|items|en-us|us)$/i.test(x));
+  slug=cands.sort((a,b)=>b.length-a.length)[0]||'';
+ }
+ slug=slug.replace(/\.(html?|aspx?|php)$/i,'').replace(/[-_+]+/g,' ').replace(/\b[A-Z0-9]{8,}\b/g,'').trim();
+ return {title:slug,amazon,book,host};
+}
+
+// ---- live search ----
+const cache=new Map();let seq=0;
+function get(url,ms){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||8000);
+ return fetch(url,{signal:ctl.signal,headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(t));
+}
+function suggest(id,q){
+ const key=id+'|'+q.toLowerCase();
+ if(cache.has(key))return cache.get(key);
+ const pr=get('/s/'+id+'/search/suggest.json?q='+encodeURIComponent(q)+'&resources%5Btype%5D=product&resources%5Blimit%5D=10&resources%5Boptions%5D%5Bunavailable_products%5D=hide').then(j=>{
+  const arr=(j&&j.resources&&j.resources.results&&j.resources.results.products)||[];
+  return arr.map(p=>prod(p,id)).filter(Boolean);
+ });
+ pr.catch(()=>cache.delete(key));
+ cache.set(key,pr);return pr;
+}
+function img480(u){u=String(u||'');if(u.startsWith('//'))u='https:'+u;if(!/^https:\/\//.test(u))return '';return u+(u.includes('?')?'&':'?')+'width=480'}
+function prod(p,id){
+ if(!p||p.available===false||!p.title)return null;
+ const handle=String(p.handle||'');if(!/^[\w-]+$/.test(handle))return null;
+ const tags=Array.isArray(p.tags)?p.tags.join(' '):String(p.tags||'');
+ const pr=p.price!=null&&p.price!==''?Number(p.price):null;
+ return {k:id+'|'+handle,s:id,h:handle,t:String(p.title),img:img480(p.image||(p.featured_image&&p.featured_image.url)),price:isFinite(pr)?pr:null,url:'https://'+LIVE[id].d+'/products/'+handle,x:String(p.type||'')+' '+tags};
+}
+function shortQ(s){
+ const t=[...new Set(toks(s))];
+ const known=t.filter(w=>IT.some(it=>it.kw.has(w)));
+ return (known.length?known.slice(0,2):t.slice(0,3)).join(' ');
+}
+function liveQuery(){
+ if(state.book)return null;
+ if(state.from)return shortQ(state.from);
+ const q=state.q.trim();
+ return q.split(/\s+/).length>4?shortQ(q):q;
+}
+// ---- Shopify Global Catalog: one search across every brand on the list ----
+const PROFILE=location.origin+'/ucp-agent.json';
+let catalogOk=null;
+function hostOf(u){try{return new URL(/^https?:/.test(u)?u:'https://'+u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+const BYHOST={};for(const [id,l] of Object.entries(LIVE))BYHOST[l.d.replace(/^www\./,'')]=id;
+function catalog(q,ids){
+ const key='cat|'+q.toLowerCase()+'|'+ids.join(',');
+ if(cache.has(key))return cache.get(key);
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
+ const body={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search_catalog',arguments:{meta:{'ucp-agent':{profile:PROFILE}},catalog:{query:q,filters:{shops:ids.map(id=>LIVE[id].d.replace(/^www\./,'')).slice(0,50),available:true},context:{address_country:'US',currency:'USD'},pagination:{limit:30}}}}};
+ const pr=fetch('/catalog',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify(body)})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})
+  .then(txt=>{
+   let j=null;try{j=JSON.parse(txt)}catch(e){const line=txt.split('\n').filter(l=>l.startsWith('data:')).pop();if(line)j=JSON.parse(line.slice(5))}
+   const sc=j&&j.result&&(j.result.structuredContent||(j.result.content&&j.result.content[0]&&j.result.content[0].text&&JSON.parse(j.result.content[0].text)));
+   const ps=(sc&&sc.products)||[];
+   const out=[];
+   for(const p of ps){
+    const v=(p.variants||[])[0]||{};const sel=v.seller||{};
+    const id=BYHOST[hostOf(sel.domain||sel.url||v.url||'')];
+    if(!id||!ids.includes(id))continue;
+    const handle=String(p.handle||'');if(!/^[\w-]+$/.test(handle))continue;
+    const pr=p.price_range&&p.price_range.min;const raw=pr?pr.amount:null;const amt=raw==null?NaN:(/\./.test(String(raw))?parseFloat(raw):Number(raw)/100);
+    const media=(p.media||[]).find(m=>m&&m.url);
+    out.push({k:id+'|'+handle,s:id,h:handle,t:String(p.title||''),img:img480(media&&media.url),price:isFinite(amt)?amt:null,url:'https://'+LIVE[id].d+'/products/'+handle,x:String((p.description&&p.description.plain)||'').slice(0,200),cat:true});
+   }
+   catalogOk=true;return out;
+  }).finally(()=>clearTimeout(t));
+ pr.catch(()=>{cache.delete(key);catalogOk=false});
+ cache.set(key,pr);return pr;
+}
+function rank(list,q){
+ const qt=toks(q||''),seen=new Set(),out=[];
+ list=list.slice().sort((a,b)=>(a.cat?1:0)-(b.cat?1:0)); // prefer the store's own record when both exist
+ for(const p of list){if(seen.has(p.k))continue;seen.add(p.k);let sc=0;const tt=new Set(toks(p.t)),xt=new Set(toks(p.x));for(const w of qt){if(tt.has(w))sc+=3;else if(xt.has(w))sc+=1}out.push({p,sc})}
+ if(out.filter(o=>o.sc>0).length>=4)for(let i=out.length-1;i>=0;i--)if(!out[i].sc)out.splice(i,1);
+ out.sort((a,b)=>b.sc-a.sc);
+ const by={};for(const o of out)(by[o.p.s]=by[o.p.s]||[]).push(o);
+ const res=[];let added=true;
+ while(added){added=false;const round=[];for(const id in by){const o=by[id].shift();if(o){round.push(o);added=true}}round.sort((a,b)=>b.sc-a.sc);res.push(...round)}
+ return res.map(o=>o.p).slice(0,36);
+}
+function card(p){
+ const st=ST[p.s];
+ const ph='#/p/'+p.s+'/'+p.h;
+ return '<article class="pc"><a class="pimg" href="'+ph+'" tabindex="-1" aria-hidden="true">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</a>'+
+  '<h3><a href="'+ph+'">'+esc(p.t)+'</a></h3>'+
+  '<div class="meta"><span class="price">'+esc(p.price!=null?money(p.price,p.s):'')+'</span><a class="by" href="#/b/'+st.id+'">'+esc(st.n)+'</a></div>'+
+  certBadges(st.id)+(st.v.length?'<div class="tags">'+st.v.slice(0,3).map(v=>'<span class="tag">'+V[v]+'</span>').join('')+'</div>':'')+
+  '<button class="add" data-add=""'+esc(p.k)+'">Add to cart</button></article>';
+}
+
+function matchStores(){
+ const qt=toks(state.from||state.q);
+ const sc={};
+ for(const it of IT){if(state.dept&&it.d!==state.dept)continue;let s=0;const st=ST[it.s];for(const t of qt){if(it.kw.has(t))s+=ATTR.has(t)?1:3;if(it.tt.has(t))s+=ATTR.has(t)?1:2;if(st.k.has(t))s+=1}if(!qt.length)s=1;if(s>0)sc[it.s]=Math.max(sc[it.s]||0,s)}
+ let ids=Object.keys(sc).filter(id=>!LIVE[id]&&!state.cert&&[...state.vals].every(v=>ST[id].v.includes(v)));
+ const top=Math.max(0,...ids.map(i=>sc[i]));ids=ids.filter(i=>sc[i]>=Math.min(top,3)).sort((a,b)=>sc[b]-sc[a]);
+ return ids.slice(0,8);
+}
+const CARE=new Set(toks('shampoo conditioner soap deodorant sunscreen spf lotion moisturizer serum cleanser makeup lipstick mascara foundation skincare toothpaste baby diaper wipe body wash hair oil cream perfume fragrance nail polish laundry detergent cleaner cleaning dish'));
+function ewgLink(){
+ const label=state.from||state.q;const qt=toks(label);
+ const care=state.dept==='beauty'||qt.some(w=>CARE.has(w));
+ if(!care)return '';
+ const q=label?shortQ(label):'';
+ return '<a class="ewg" href="https://www.ewg.org/ewgverified/products.php?search='+encodeURIComponent(q)+'" target="_blank" rel="noopener"><span><b>Check EWG Verified'+(q?' for “'+esc(q)+'”':'')+'</b><small>EWG’s database of personal care products that meet its strictest ingredient standards</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+}
+function renderMore(){
+ const label=state.from||state.q;
+ if(state.cert){$('#more').innerHTML='';return}
+ let ids=matchStores();
+ if(!ids.length&&label)ids=['etsy','uncommon'];
+ const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+ const extra=label?'<a href="https://www.google.com/search?q='+encodeURIComponent(label+' secondhand')+'" target="_blank" rel="noopener"><span><b>Look for it secondhand</b><small>Web search</small></span>'+arrow+'</a>':'';
+ $('#more').innerHTML=(ids.length||extra||ewgLink())?'<h3>More places to look</h3><p class="note">These stores don’t share live stock, so these open their own search.</p><div class="links">'+ewgLink()+ids.map(id=>{const st=ST[id];const q=label||IT.find(i=>i.s===id).q;return '<a href="'+esc(shop(st,q))+'" target="_blank" rel="noopener"><span><b>'+esc(st.n)+'</b><small>'+esc(st.v.slice(0,2).map(v=>V[v]).join(' · ')||DN[st.d].n)+'</small></span>'+arrow+'</a>'}).join('')+extra+'</div>':'';
+}
+function renderChips(){
+ const d=['', ...D.map(x=>x.id)];
+ $('#fchips').innerHTML=d.map(id=>'<button class="chip" data-dept="'+id+'" aria-pressed="'+(state.dept===id)+'">'+(id?esc(DN[id].n):'All')+'</button>').join('')+
+  '<button class="chip" data-cert="1" aria-pressed="'+state.cert+'">✓ Certified brands</button>'+['ft','sh','sm','pf','org','cf','bo','sw'].map(v=>'<button class="chip" data-val="'+v+'" aria-pressed="'+state.vals.has(v)+'">'+V[v]+'</button>').join('');
+}
+const API={ok:null};const SEEDLIVE=Object.keys(LIVE);
+function apiParams(){const p=new URLSearchParams();if(state.dept)p.set('dept',state.dept);if(state.cert)p.set('cert','1');if(state.vals.size)p.set('vals',[...state.vals].join(','));return p}
+async function renderLive(){
+ if(API.ok!==false){
+  const my=++seq,el=$('#live');const q=liveQuery();
+  if(q===null){el.innerHTML=state.book?'<p class="note">Books don’t have a live store yet. Try these:</p>':'';return}
+  el.innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(4)+'</div>';
+  const p=apiParams();let r=null;
+  try{if(q){p.set('q',q);r=await get('/api/search?'+p,9000)}else{p.set('n','36');r=await get('/api/picks?'+p,9000)}API.ok=true}catch(e){}
+  if(my!==seq)return;
+  if(r&&Array.isArray(r.items)){
+   const items=r.items.filter(x=>LIVE[x.s]);for(const x of items)state.map[x.k]=x;
+   const n=new Set(items.map(x=>x.s)).size;
+   el.innerHTML=items.length?'<p class="note">'+items.length+' in stock from '+n+' '+(n===1?'brand':'brands')+'.</p><div class="grid">'+items.map(card).join('')+'</div>':'<p class="note">Nothing in stock for “'+esc(q)+'” yet. Try a simpler word, or the links below.</p>';
+   return;
+  }
+  API.ok=false;
+ }
+ return renderLiveStores();
+}
+async function renderLiveStores(){
+ const my=++seq,el=$('#live');
+ const q=liveQuery();
+ const ids=SEEDLIVE.filter(id=>(!state.dept||ST[id].d===state.dept)&&(!state.cert||CERTIFIED[id])&&[...state.vals].every(v=>ST[id].v.includes(v)));
+ if(q===null||!ids.length){el.innerHTML=state.book?'<p class="note">Books don’t have a live store yet. Try these:</p>':'';return}
+ el.innerHTML='<div class="grid">'+'<div class="sk"></div>'.repeat(4)+'</div>';
+ const [res,cat]=await Promise.all([Promise.all(ids.map(id=>suggest(id,q||LIVE[id].seed).then(r=>r,()=>null))),q?catalog(q,ids).then(r=>r,()=>null):Promise.resolve(null)]);
+ if(my!==seq)return;
+ const ok=res.filter(Boolean);if(cat&&cat.length)ok.push(cat);
+ if(!ok.length){el.innerHTML='<p class="note">Couldn’t reach the stores just now. Try again in a moment, or use the links below.</p>';return}
+ const items=rank(ok.flat(),q);
+ for(const p of items)state.map[p.k]=p;
+ const n=new Set(items.map(p=>p.s)).size;
+ const viaCat=items.some(p=>p.cat);
+ el.innerHTML=items.length?'<p class="note">'+items.length+' in stock from '+n+' '+(n===1?'brand':'brands')+', live from each shop'+(viaCat?' and Shopify’s catalog':'')+'.</p><div class="grid">'+items.map(card).join('')+'</div>':'<p class="note">Nothing in stock for “'+esc(q)+'” at the stores Antizon can search live. Try a simpler word, or the links below.</p>';
+}
+function renderResults(){
+ const label=state.from||state.q;
+ const dn=state.dept?DN[state.dept].n:'';
+ $('#rhead').innerHTML=(state.from?'<div class="insteadof">Instead of <span>'+esc(state.from)+'</span></div>':'')+
+  '<div class="rh"><h2>'+(label?'Better places to buy “'+esc(shortLabel(label))+'”':esc(dn||'Everything'))+'</h2></div>'+
+  (state.dept&&DN[state.dept].note?'<p class="note">'+esc(DN[state.dept].note)+'</p>':'');
+ renderChips();renderMore();renderLive();
+}
+function shortLabel(s){return s.length>60?s.slice(0,57)+'…':s}
+function view(n){for(const id of ['home','res','pview','bview'])$('#'+id).hidden=id!==n;$('#hero').classList.toggle('compact',n!=='home');window.scrollTo({top:0})}
+function showResults(){view('res');renderResults()}
+function nav(h){if(location.hash===h||(h==='#'&&!location.hash))route();else location.hash=h}
+function goHome(){nav('#')}
+function homeView(){state.q='';state.from=null;state.book=false;state.dept='';state.vals=new Set();state.cert=false;$('#q').value='';view('home')}
+function route(){
+ if(!$('#ov').hidden)$('#ov').hidden=true;
+ let h=location.hash.slice(1);
+ try{h=decodeURIComponent(h)}catch(e){}
+ if(h.startsWith('/s/'))return doSearch(h.slice(3));
+ if(h.startsWith('/b/'))return brandView(h.slice(3));
+ if(h.startsWith('/p/')){const r=h.slice(3).split('/');return productView(r[0],r.slice(1).join('/'))}
+ homeView();
+}
+function go(raw){
+ raw=String(raw||'').trim();if(!raw){$('#q').focus();return}
+ nav('#/s/'+encodeURIComponent(raw));
+}
+function doSearch(raw){
+ raw=String(raw||'').trim();if(!raw){nav('#');return}
+ $('#q').value=raw;
+ state.from=null;state.book=false;state.dept='';state.vals=new Set();state.cert=false;
+ const a=parseLink(raw);
+ if(a){
+  if(!a.title){state.q='';showResults();$('#rhead').innerHTML='<div class="rh"><h2>That link hides the product name</h2></div><p class="note">Short links and some app links do. Paste the full link from your browser’s address bar, or just type what it is.</p>';$('#fchips').innerHTML='';seq++;$('#live').innerHTML='';$('#more').innerHTML='';return}
+  state.from=a.title;state.book=!!a.book;
+  state.q=a.book?a.title+' book':a.title;
+  if(a.book)state.dept='books';
+ }else state.q=raw;
+ showResults();
+}
+
+// ---- brand storefronts ----
+let bseq=0,pseq=0;
+function brandProducts(id){
+ if(API.ok!==false){const key='abp|'+id;if(!cache.has(key)){const pr=get('/api/brand?id='+encodeURIComponent(id),9000).then(r=>{API.ok=true;if(!r.items||!r.items.length)throw new Error('empty');return r.items}).catch(()=>brandProductsStore(id));cache.set(key,pr)}return cache.get(key)}
+ return brandProductsStore(id);
+}
+function brandProductsStore(id){
+ const key='bp|'+id;if(cache.has(key))return cache.get(key);
+ const pr=get('/s/'+id+'/products.json?limit=60',9000).then(j=>{
+  const out=[];
+  for(const p of (j&&j.products)||[]){
+   const vs=(p.variants||[]).filter(v=>v.available!==false);if(!vs.length)continue;
+   const handle=String(p.handle||'');if(!/^[\w-]+$/.test(handle))continue;
+   const prices=vs.map(v=>parseFloat(v.price)).filter(n=>isFinite(n));const im=(p.images||[])[0];
+   out.push({k:id+'|'+handle,s:id,h:handle,t:String(p.title||''),img:img480(im&&im.src),price:prices.length?Math.min(...prices):null,url:'https://'+LIVE[id].d+'/products/'+handle,x:String(p.product_type||'')+' '+(Array.isArray(p.tags)?p.tags.join(' '):String(p.tags||''))});
+  }
+  if(!out.length)throw new Error('empty');return out;
+ }).catch(()=>suggest(id,LIVE[id].seed));
+ cache.set(key,pr);return pr;
+}
+function gridHtml(ps){for(const p of ps)state.map[p.k]=p;return ps.length?ps.map(card).join(''):'<p class="note">Nothing in stock matched.</p>'}
+async function brandView(id){
+ const st=ST[id];if(!st||!LIVE[id]){nav('#');return}
+ view('bview');
+ const my=++bseq;
+ $('#bview').innerHTML='<p class="crumb"><a href="#">Home</a> › '+esc(DN[st.d].n)+'</p><div class="bh"><span class="mono big">'+esc(initials(st.n))+'</span><div><h1>'+esc(st.n)+'</h1>'+certBadges(id,true)+(st.v.length?'<div class="tags">'+st.v.map(v=>'<span class="tag">'+V[v]+'</span>').join('')+'</div>':'')+'<p class="note">'+esc(st.b)+'</p></div></div>'+
+  '<form class="bsearch" data-bsearch="'+id+'" role="search"><label class="vh" for="bq">Search '+esc(st.n)+'</label><input id="bq" type="search" placeholder="Search '+esc(st.n)+'" autocomplete="off"><button>Search</button></form>'+
+  '<h2 id="bh2">Shop '+esc(st.n)+'</h2><div class="grid" id="bgrid">'+'<div class="sk"></div>'.repeat(4)+'</div>';
+ let ps=[];try{ps=await brandProducts(id)}catch(e){}
+ if(my!==bseq)return;
+ $('#bgrid').innerHTML=ps.length?gridHtml(ps):'<p class="note">Couldn’t load '+esc(st.n)+'’s products just now. <a href="'+esc('https://'+LIVE[id].d)+'" target="_blank" rel="noopener">Open their site</a></p>';
+}
+async function brandSearch(id,q){
+ const my=++bseq;const st=ST[id];
+ if(!q){brandView(id);return}
+ $('#bh2').textContent='“'+q+'” at '+st.n;$('#bgrid').innerHTML='<div class="sk"></div>'.repeat(4);
+ let ps=null;try{ps=API.ok!==false?(await get('/api/brand?id='+encodeURIComponent(id)+'&q='+encodeURIComponent(q),9000)).items:await suggest(id,q)}catch(e){try{ps=await suggest(id,q)}catch(e2){}}
+ if(my!==bseq)return;
+ $('#bgrid').innerHTML=ps?gridHtml(ps):'<p class="note">Couldn’t reach '+esc(st.n)+' just now.</p>';
+}
+
+// ---- product pages ----
+function descBlocks(html){
+ const d=new DOMParser().parseFromString(String(html||''),'text/html');
+ const b=[...d.body.querySelectorAll('p,li,h2,h3,h4')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+ return b.length?b:[d.body.textContent.replace(/\s+/g,' ').trim()].filter(Boolean);
+}
+function fullImg(u){u=String(u||'');if(u.startsWith('//'))u='https:'+u;if(!/^https:\/\//.test(u))return '';return u+(u.includes('?')?'&':'?')+'width=1000'}
+async function productView(id,h){
+ if(!LIVE[id]||!/^[\w-]+$/.test(h)){nav('#');return}
+ view('pview');
+ const st=ST[id],k=id+'|'+h,my=++pseq;
+ $('#pmain').innerHTML='<div class="pgrid"><div class="sk" style="aspect-ratio:1"></div><div class="sk" style="min-height:240px"></div></div>';$('#pmore').innerHTML='';
+ let j=null;try{j=await productJs({k,s:id,h})}catch(e){}
+ if(my!==pseq)return;
+ const url='https://'+LIVE[id].d+'/products/'+h;
+ if(!j||!Array.isArray(j.variants)||!j.variants.length){$('#pmain').innerHTML='<p class="note">Couldn’t load this product from '+esc(st.n)+'. <a href="'+esc(url)+'" target="_blank" rel="noopener">Open it on their site</a></p>';return}
+ const imgs=(j.images||[]).map(fullImg).filter(Boolean);
+ const vs=j.variants.map(v=>({id:v.id,title:String(v.title||''),available:v.available!==false,price:Number(v.price)/100,o:[v.option1,v.option2,v.option3].map(x=>x==null?null:String(x))}));
+ let opts=(j.options||[]).map((o,i)=>({name:typeof o==='string'?o:String(o.name||'Option'),values:(o&&Array.isArray(o.values)?o.values:[...new Set(vs.map(v=>v.o[i]))]).filter(x=>x!=null).map(String)}));
+ if(opts.length===1&&opts[0].values.length<=1)opts=[];
+ const first=vs.find(v=>v.available)||vs[0];
+ const thumb=state.map[k]&&state.map[k].img||img480(imgs[0]&&imgs[0].split('?')[0]);
+ state.pv={id,h,k,t:String(j.title||''),imgs,opts,vs,sel:first.o.slice(),qty:1,img:0,url,thumb,desc:descBlocks(j.description)};
+ renderPV();
+ brandProducts(id).then(ps=>{
+  if(my!==pseq)return;
+  const more=ps.filter(p=>p.h!==h).slice(0,10);
+  $('#pmore').innerHTML=more.length?'<h2>More from '+esc(st.n)+'</h2><div class="row">'+gridHtml(more)+'</div><a class="seeall" href="#/b/'+id+'">See everything from '+esc(st.n)+' →</a>':'';
+ },()=>{});
+}
+function curVariant(){const pv=state.pv;if(!pv.opts.length)return pv.vs.find(v=>v.available)||pv.vs[0];return pv.vs.find(v=>pv.opts.every((o,i)=>v.o[i]===pv.sel[i]))||null}
+function renderPV(){
+ const pv=state.pv,st=ST[pv.id],v=curVariant();
+ const ok=!!(v&&v.available);
+ const gal='<div class="gal"><div class="main">'+(pv.imgs[pv.img]?'<img src="'+esc(pv.imgs[pv.img])+'" alt="'+esc(pv.t)+'">':'')+'</div>'+(pv.imgs.length>1?'<div class="thumbs">'+pv.imgs.slice(0,10).map((u,i)=>'<button data-pimg="'+i+'" aria-current="'+(i===pv.img)+'" aria-label="Image '+(i+1)+'"><img src="'+esc(u.replace('width=1000','width=160'))+'" alt=""></button>').join('')+'</div>':'')+'</div>';
+ const optsHtml=pv.opts.map((o,i)=>'<div class="opt"><b>'+esc(o.name)+': <span>'+esc(pv.sel[i]||'')+'</span></b><div class="ovals">'+o.values.map(val=>{const sel=pv.sel.slice();sel[i]=val;const any=pv.vs.some(x=>x.available&&pv.opts.every((oo,ii)=>x.o[ii]===sel[ii]));return '<button data-popt="'+i+'" data-pval="'+esc(val)+'" aria-pressed="'+(pv.sel[i]===val)+'"'+(any?'':' class="na"')+'>'+esc(val)+'</button>'}).join('')+'</div></div>').join('');
+ const d=pv.desc,short=d.slice(0,6),rest=d.slice(6);
+ $('#pmain').innerHTML='<p class="crumb"><a href="#">Home</a> › <a href="#/b/'+pv.id+'">'+esc(st.n)+'</a></p><div class="pgrid">'+gal+
+  '<div class="pinfo"><a class="vstore" href="#/b/'+pv.id+'">Visit the '+esc(st.n)+' store</a><h1>'+esc(pv.t)+'</h1>'+
+  '<div class="pprice">'+esc(v?money(v.price,pv.id):'')+'</div>'+certBadges(pv.id)+(st.v.length?'<div class="tags">'+st.v.slice(0,4).map(x=>'<span class="tag">'+V[x]+'</span>').join('')+'</div>':'')+
+  optsHtml+
+  '<div class="buyrow"><div class="qty"><button data-pq="-1" aria-label="One fewer">−</button><span>'+pv.qty+'</span><button data-pq="1" aria-label="One more">+</button></div>'+
+  '<button class="add" data-padd="1"'+(ok?'':' disabled')+'>'+(ok?'Add to cart':(v?'Sold out':'Choose options'))+'</button><button class="buynow" data-pbuy="1"'+(ok?'':' disabled')+'>Buy now</button></div>'+
+  '<p class="handoff">Shop here, check out at the end. Antizon hands your items to '+esc(st.n)+'’s secure checkout.</p>'+
+  (d.length?'<div class="desc">'+short.map(x=>'<p>'+esc(x)+'</p>').join('')+(rest.length?'<details><summary>More details</summary>'+rest.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</div>':'')+
+  '</div></div>';
+}
+
+// ---- cart ----
+function saveCart(){store.set('antizon:cart:v1',state.cart);$('#ccount').textContent=state.cart.reduce((n,l)=>n+l.qty,0)}
+function addLine(p,v,n){
+ n=n||1;
+ const ex=state.cart.find(l=>l.vid===v.id);
+ if(ex)ex.qty=Math.min(ex.qty+n,20);
+ else state.cart.push({qty:n,vid:v.id,s:p.s,k:p.k,t:p.t,vt:v.title&&v.title!=='Default Title'?v.title:'',price:v.price,img:p.img,url:p.url});
+ state.opened.delete(p.s);
+ saveCart();toast('Added to cart');
+ for(const b of document.querySelectorAll('[data-add]'))if(b.dataset.add===p.k){b.dataset.state='added';b.textContent='In cart · add another'}
+}
+const pcache=new Map();
+function productJs(p){
+ if(!pcache.has(p.k)){const pr=get('/api/product?b='+encodeURIComponent(p.s)+'&h='+encodeURIComponent(p.h),9000).catch(()=>get('/s/'+p.s+'/products/'+encodeURIComponent(p.h)+'.js',8000));pr.catch(()=>pcache.delete(p.k));pcache.set(p.k,pr)}
+ return pcache.get(p.k);
+}
+async function add(k,btn){
+ const p=state.map[k];if(!p)return;
+ if(btn){btn.disabled=true;btn.textContent='Checking stock…'}
+ let j=null;try{j=await productJs(p)}catch(e){}
+ if(btn){btn.disabled=false;btn.textContent=btn.dataset.state==='added'?'In cart · add another':'Add to cart'}
+ if(!j||!Array.isArray(j.variants)){toast('Couldn’t reach '+ST[p.s].n+'. Opening the product instead.');window.open(p.url,'_blank','noopener');return}
+ const vs=j.variants.map(v=>({id:v.id,title:String(v.title||''),available:v.available!==false,price:Number(v.price)/100}));
+ const avail=vs.filter(v=>v.available);
+ if(!avail.length){toast('Sold out at '+ST[p.s].n);return}
+ if(vs.length===1){addLine(p,avail[0]);return}
+ drawer(p.t,(p.img?'<img class="vimg" src="'+esc(p.img)+'" alt="">':'')+'<p class="lead">'+esc(ST[p.s].n)+(j.options&&j.options.length?' · choose '+esc(j.options.map(o=>(o.name||o).toString().toLowerCase()).join(' and ')):'')+'</p><div class="vopts">'+vs.map(v=>'<button data-v="'+v.id+'"'+(v.available?'':' disabled')+'>'+esc(v.title)+(v.price&&p.price!=null&&Math.abs(v.price-p.price)>.01?' · '+esc(money(v.price,p.s)):'')+'</button>').join('')+'</div>');
+ $('#db').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=vs.find(x=>String(x.id)===b.dataset.v);if(v){closeDrawer();addLine(p,v)}};
+}
+function checkoutUrl(id){return 'https://'+LIVE[id].d+'/cart/'+state.cart.filter(l=>l.s===id).map(l=>l.vid+':'+l.qty).join(',')}
+function openCart(){
+ const by={};for(const l of state.cart)(by[l.s]=by[l.s]||[]).push(l);
+ const ids=Object.keys(by);
+ if(!ids.length){drawer('Your cart','<p class="lead">Your cart is empty. Paste a link or search for something to get started.</p><button class="keep" data-keep="1">Keep shopping</button>');return}
+ const total=state.cart.reduce((n,l)=>n+l.price*l.qty,0);
+ const pending=ids.filter(id=>!state.opened.has(id)),next=pending[0],step=ids.length-pending.length+1;
+ const cta=next?'<a class="co big" data-co="'+next+'" href="'+esc(checkoutUrl(next))+'" target="_blank" rel="noopener">'+(ids.length===1?'Check out':(state.opened.size?'Next: check out at '+esc(ST[next].n):'Check out')+' · store '+step+' of '+ids.length)+'</a>'
+  :'<p class="lead"><b>All '+ids.length+' checkouts are open.</b> Finish paying in each tab. Your Antizon cart stays here until you clear it.</p><button class="co alt" data-clear="1" style="width:100%">Clear cart</button>';
+ const html='<p class="lead">Your items go straight into each store’s checkout. '+(ids.length>1?'Your cart spans '+ids.length+' stores, so checkout runs one store at a time.':'You’ll pay on '+esc(ST[ids[0]].n)+'’s secure site.')+'</p>'+
+  (ids.length>1?'<div class="costeps">'+ids.map((id,i)=>'<span class="'+(state.opened.has(id)?'done':'')+'">'+(state.opened.has(id)?'✓ ':(i+1)+'. ')+esc(ST[id].n)+'</span>').join('')+'</div>':'')+
+  '<p style="display:flex;justify-content:space-between;font-weight:800;margin:10px 0 0"><span>Estimated total</span><span>'+esc(money(total,ids[0]))+'</span></p>'+cta+'<button class="keep" data-keep="1">Keep shopping</button>'+
+  ids.map(id=>{const ls=by[id],sub=ls.reduce((n,l)=>n+l.price*l.qty,0),st=ST[id],done=state.opened.has(id);
+   return '<section class="shop"><h3><span>'+esc(st.n)+'</span><span>'+esc(money(sub,id))+'</span></h3>'+ls.map(l=>'<div class="li">'+(l.img?'<img src="'+esc(l.img)+'" alt="">':'<span></span>')+'<div><a class="t" href="#/p/'+l.s+'/'+esc(String(l.k).split('|')[1]||'')+'">'+esc(l.t)+'</a><small>'+esc([l.vt,money(l.price,id)].filter(Boolean).join(' · '))+'</small><div class="qty"><button data-dec="'+l.vid+'" aria-label="One fewer">−</button><span>'+l.qty+'</span><button data-inc="'+l.vid+'" aria-label="One more">+</button><button class="rm" data-rm="'+l.vid+'">Remove</button></div></div></div>').join('')+
+   (ids.length>1?'<a class="co alt'+(done?' done':'')+'" data-co="'+id+'" href="'+esc(checkoutUrl(id))+'" target="_blank" rel="noopener">'+(done?'✓ Opened · reopen ':'Check out just ')+esc(st.n)+'</a>':'')+'</section>'}).join('')+
+  '<p class="lead">Prices are from each store and may change at checkout.</p>';
+ drawer('Your cart',html);
+}
+
+// ---- drawers & toast ----
+let lastFocus=null,tt=0;
+function drawer(title,html){lastFocus=document.activeElement;$('#db').onclick=null;$('#dt').textContent=title;$('#db').innerHTML=html;$('#ov').hidden=false;$('#dx').focus()}
+function closeDrawer(){$('#ov').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function toast(msg){const t=$('#toast');t.innerHTML=esc(msg)+(msg==='Added to cart'?'<button data-open="cart">View cart</button>':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+function openStore(id){
+ const s=ST[id];
+ drawer(s.n,'<p class="lead">'+esc(DN[s.d].n)+(LIVE[id]?' · searchable live':'')+'</p>'+certBadges(id,true)+(s.v.length?'<div class="tags">'+s.v.map(v=>'<span class="tag">'+V[v]+'</span>').join('')+'</div>':'')+'<p>'+esc(s.b)+'</p>'+(CERTIFIED[id]?'<p class="lead">Tap a certification to see the certifier’s own listing.</p>':'')+(LIVE[id]?'<a class="co big" href="#/b/'+id+'">Shop '+esc(s.n)+' on Antizon</a>':'')+'<a class="co'+(LIVE[id]?' alt':'')+'" href="'+esc(s.u?'https://'+s.u:shop(s,''))+'" target="_blank" rel="noopener">Visit '+esc(s.n)+'’s site</a>');
+}
+
+// ---- home ----
+function renderHome(){
+ $('#try').innerHTML='Try: '+[['a link from Amazon','https://www.amazon.com/Organic-Cotton-Crew-Neck-T-Shirt/dp/B0EXAMPLE1'],['leggings','leggings'],['hand soap','hand soap'],['pillow','pillow'],['deodorant','deodorant']].map(([l,v])=>'<button data-try="'+esc(v)+'">'+esc(l)+'</button>').join('');
+ $('#picks').innerHTML='<div class="sk"></div>'.repeat(5);
+ get('/api/picks?n=16',9000).then(r=>{API.ok=true;const ps=(r.items||[]).filter(x=>LIVE[x.s]);for(const p of ps)state.map[p.k]=p;$('#picks').innerHTML=ps.length?ps.map(card).join(''):'<p class="note">Couldn’t reach the stores just now.</p>'}).catch(()=>{API.ok=false;homeStorePicks()});
+ renderStoreList();
+}
+function storeBtn(s){return (LIVE[s.id]?'<a class="sbtn" style="text-decoration:none;color:inherit" href="#/b/'+s.id+'">':'<button class="sbtn" data-store="'+s.id+'">')+'<span class="mono">'+esc(initials(s.n))+'</span><span><b>'+esc(s.n)+(LIVE[s.id]?'<span class="live-dot">Live</span>':'')+'</b><small>'+esc((DN[s.d]||DN.makers).n)+(CERTIFIED[s.id]?' · '+CERTIFIED[s.id].map(([k])=>'✓ '+CERTS[k].n).join(', '):(s.v.length?' · '+s.v.slice(0,2).map(v=>V[v]).join(', '):''))+'</small></span>'+(LIVE[s.id]?'</a>':'</button>')}
+let storeLimit=48;
+function renderStoreList(){
+ const f=($('#sfind')&&$('#sfind').value||'').trim().toLowerCase();
+ let order=Object.values(ST).sort((a,b)=>((CERTIFIED[b.id]?2:0)+(LIVE[b.id]?1:0))-((CERTIFIED[a.id]?2:0)+(LIVE[a.id]?1:0))||a.n.localeCompare(b.n));
+ if(f)order=order.filter(s=>s.n.toLowerCase().includes(f));
+ const total=Object.keys(ST).length,live=Object.keys(LIVE).length;
+ $('#scount').textContent=total+' stores · '+live+' searchable live';
+ const ewg='<a class="sbtn" href="https://www.ewg.org/ewgverified/personal-care.php" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="mono" style="background:var(--lime);color:var(--g)">EWG</span><span><b>EWG Verified</b><small>Database · personal care and cleaning products checked against EWG’s strictest ingredient standards</small></span></a>';
+ $('#stores').innerHTML=(f?'':ewg)+order.slice(0,storeLimit).map(storeBtn).join('')+(order.length>storeLimit?'<button class="sbtn" id="smore" style="justify-content:center;font-weight:800">Show more ('+(order.length-storeLimit)+')</button>':'')+(!order.length?'<p class="note">No store by that name yet.</p>':'');
+}
+function homeStorePicks(){
+ Promise.all(SEEDLIVE.map(id=>suggest(id,LIVE[id].seed).then(r=>r.filter(p=>p.img).slice(0,1),()=>[]))).then(r=>{r.sort((a,b)=>(b[0]&&CERTIFIED[b[0].s]?1:0)-(a[0]&&CERTIFIED[a[0].s]?1:0));
+  const ps=r.flat();for(const p of ps)state.map[p.k]=p;
+  $('#picks').innerHTML=ps.length?ps.map(card).join(''):'<p class="note">Couldn’t reach the stores just now.</p>';
+ });
+}
+
+// ---- events ----
+$('#pf').addEventListener('submit',e=>{e.preventDefault();go($('#q').value)});
+$('#logo').addEventListener('click',e=>{e.preventDefault();goHome()});
+window.addEventListener('hashchange',route);
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-bsearch]');if(!f)return;e.preventDefault();brandSearch(f.dataset.bsearch,f.querySelector('input').value.trim())});
+$('#cartbtn').addEventListener('click',openCart);
+$('#storesbtn').addEventListener('click',()=>{goHome();setTimeout(()=>$('#storesec').scrollIntoView(),30)});
+$('#howbtn').addEventListener('click',()=>{goHome();setTimeout(()=>$('#how').scrollIntoView(),30)});
+$('#faqbtn').addEventListener('click',()=>{goHome();setTimeout(()=>$('#faq').scrollIntoView(),30)});
+$('#dx').addEventListener('click',closeDrawer);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeDrawer()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.add){add(d.add,b);return}
+ if(d.store){openStore(d.store);return}
+ if(d.try!==undefined){$('#q').value=d.try;go(d.try);return}
+ if(d.open==='cart'){$('#toast').hidden=true;openCart();return}
+ if(d.dept!==undefined){state.dept=d.dept;renderResults();return}
+ if(d.cert){state.cert=!state.cert;renderResults();return}
+ if(d.val){if(state.vals.has(d.val))state.vals.delete(d.val);else state.vals.add(d.val);renderResults();return}
+ if(d.co){state.opened.add(d.co);setTimeout(openCart,300);return}
+ if(d.keep){closeDrawer();return}
+ if(d.clear){state.cart=[];state.opened.clear();saveCart();openCart();return}
+ if(d.pimg!==undefined){state.pv.img=+d.pimg;renderPV();return}
+ if(d.popt!==undefined){const i=+d.popt;state.pv.sel[i]=d.pval;let v=curVariant();if(!v||!v.available){const alt=state.pv.vs.find(x=>x.available&&x.o[i]===d.pval);if(alt)state.pv.sel=alt.o.slice()}renderPV();return}
+ if(d.pq){state.pv.qty=Math.max(1,Math.min(20,state.pv.qty+(+d.pq)));renderPV();return}
+ if(d.padd||d.pbuy){const pv=state.pv,v=curVariant();if(!v||!v.available)return;addLine({s:pv.id,k:pv.k,t:pv.t,img:pv.thumb,url:pv.url},v,pv.qty);if(d.pbuy){$('#toast').hidden=true;openCart()}return}
+ const line=v=>state.cart.find(l=>String(l.vid)===v);
+ if(d.inc){const l=line(d.inc);if(l){l.qty=Math.min(l.qty+1,20);state.opened.delete(l.s);saveCart();openCart()}return}
+ if(d.dec){const l=line(d.dec);if(l){l.qty--;if(l.qty<1)state.cart=state.cart.filter(x=>x!==l);state.opened.delete(l.s);saveCart();openCart()}return}
+ if(d.rm){state.cart=state.cart.filter(x=>String(x.vid)!==d.rm);saveCart();openCart();return}
+});
+function addBrands(list){
+ for(const b of list){
+  if(!b||!b.id||!b.d)continue;
+  if(!ST[b.id])ST[b.id]={id:b.id,n:String(b.n||b.id),d:DN[b.dept]?b.dept:'makers',u:b.d,s:0,b:String(b.b||(b.hq?'Certified B Corp based in '+b.hq+'.':'')),v:Array.isArray(b.v)?b.v.filter(x=>V[x]):[],k:new Set(toks(b.n))};
+  else{ST[b.id].u=b.d}
+  LIVE[b.id]=Object.assign(LIVE[b.id]||{seed:'gift'},{d:b.d},b.cur==='CAD'?{cur:'CA$'}:{});
+  const cs=(b.certs||[]).filter(c=>CERTS[c[0]]&&/^https:\/\//.test(c[1]||'')).map(c=>[c[0],c[1]]);
+  if(cs.length)CERTIFIED[b.id]=cs;
+ }
+}
+saveCart();
+get('/brands.json',8000).then(r=>{if(r&&Array.isArray(r.brands))addBrands(r.brands)}).catch(()=>{}).finally(()=>{renderHome();route()});
+$('#sfind').addEventListener('input',()=>{storeLimit=48;renderStoreList()});
+document.addEventListener('click',e=>{if(e.target.id==='smore'){storeLimit+=96;renderStoreList()}});
+}
+</script>
+</body>
+</html>

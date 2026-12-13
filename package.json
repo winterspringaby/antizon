@@ -1,0 +1,14 @@
+{
+  "name": "antizon",
+  "private": true,
+  "type": "module",
+  "description": "Antizon: shop certified ethical brands from one search and one cart.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "bcorp": "node scripts/bcorp.mjs",
+    "stores": "node scripts/stores.mjs",
+    "products": "node scripts/products.mjs",
+    "refresh": "node scripts/bcorp.mjs && node scripts/stores.mjs && node scripts/products.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
