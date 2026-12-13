@@ -40,3 +40,12 @@ test('compacts a Shopify product', () => {
   assert.equal(compactProduct({ title: 'x', handle: 'x', images: [], variants: [{ price: '1', available: true }] }), null);
   assert.equal(compactProduct({ title: 'x', handle: 'x', images: [{ src: 'https://a/b.jpg' }], variants: [{ price: '1', available: false }] }), null);
 });
+
+import { parseCsv, importRows } from '../scripts/import-csv.mjs';
+test('imports a B Lab style CSV', () => {
+  const rows = parseCsv('company_name,website,country,industry,sector,current_status,date_first_certified\r\n"Klean Kanteen, Inc.",https://www.kleankanteen.com,United States,"Home & personal care manufacturing",Manufacturing,certified,2012-09-01\nOld Co,oldco.com,Canada,Apparel,Manufacturing,de-certified,2015\n');
+  const db = importRows(rows);
+  assert.equal(db['klean-kanteen-inc'].website, 'https://www.kleankanteen.com');
+  assert.equal(db['klean-kanteen-inc'].certified, true);
+  assert.equal(db['old-co'].certified, false);
+});

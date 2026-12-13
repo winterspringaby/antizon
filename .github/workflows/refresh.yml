@@ -2,7 +2,7 @@ name: Refresh brands and deploy
 
 on:
   schedule:
-    - cron: "17 9 * * *"   # nightly, 09:17 UTC (1:17am Los Angeles)
+    - cron: "17 9 * * 1"   # weekly, Mondays 09:17 UTC
   workflow_dispatch:
     inputs:
       skip_bcorp:
@@ -46,6 +46,9 @@ jobs:
         if: ${{ !inputs.skip_bcorp }}
         run: node scripts/bcorp.mjs
         continue-on-error: true
+
+      - name: Import a supplied B Corp list (data/bcorp-import.csv), if present
+        run: node scripts/import-csv.mjs data/bcorp-import.csv
 
       - name: Find each brand's public store feed
         run: node scripts/stores.mjs
